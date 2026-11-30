@@ -13,8 +13,11 @@ from engines.playwright.invisible_playwright_engine import InvisiblePlaywrightEn
 from engines.playwright.cloakbrowser_engine import CloakBrowserEngine
 from engines.playwright.clearcote_engine import ClearcoteEngine
 from engines.playwright.dolphin_anty_engine import DolphinAntyEngine
+from engines.playwright.gologin_engine import GoLoginEngine
 from engines.playwright.kameleo_engine import KameleoEngine
+from engines.playwright.octo_engine import OctoEngine
 from engines.playwright.shardbrowser_engine import ShardBrowserEngine
+from engines.playwright.surfsky_engine import SurfskyEngine
 from engines.playwright.patchright_engine import PatchrightEngine
 from engines.playwright.playwright_engine import PlaywrightEngine
 from engines.playwright.tf_playwright_stealth_engine import TfPlaywrightStealthEngine
@@ -202,6 +205,27 @@ class EnginesSettings(BaseSettings):
             {
                 "class": KameleoEngine,
                 "params": {"name": "kameleo_chroma_headless", "headless": True, "base_url": settings.KAMELEO_BASE_URL}
+            },
+            {
+                "class": GoLoginEngine,
+                "params": {"name": "gologin", "headless": False, "api_token": settings.GOLOGIN_API_TOKEN}
+            },
+            {
+                "class": GoLoginEngine,
+                "params": {"name": "gologin_headless", "headless": True, "api_token": settings.GOLOGIN_API_TOKEN}
+            },
+            {
+                "class": OctoEngine,
+                "params": {"name": "octo_browser", "headless": False, "local_api_url": settings.OCTO_LOCAL_API_URL}
+            },
+            {
+                "class": OctoEngine,
+                "params": {"name": "octo_browser_headless", "headless": True, "local_api_url": settings.OCTO_LOCAL_API_URL}
+            },
+            {
+                "class": SurfskyEngine,
+                "params": {"name": "surfsky", "api_token": settings.SURFSKY_API_TOKEN,
+                           "base_url": settings.SURFSKY_API_BASE_URL}
             }
         ]
         self.engines.extend(base_engines)

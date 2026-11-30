@@ -78,6 +78,16 @@ class Settings(BaseSettings):
     DOLPHIN_LOCAL_API_URL: str = "http://localhost:3001"
     DOLPHIN_BROWSER_VERSION: int = 158  # major version of the Chromium build Dolphin Anty runs
 
+    # octo browser
+    OCTO_LOCAL_API_URL: str = "http://localhost:58888"
+
+    # gologin
+    GOLOGIN_API_TOKEN: str = ""
+
+    # surfsky (cloud browser)
+    SURFSKY_API_TOKEN: str = ""
+    SURFSKY_API_BASE_URL: str = ""  # API host of a region, from the Surfsky dashboard
+
     # cloakbrowser
     CLOAKBROWSER_LICENSE_KEY: str = ""
 

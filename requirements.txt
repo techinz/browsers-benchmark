@@ -24,6 +24,7 @@ selenium>=4.36.0
 nodriver>=0.47.0
 zendriver>=0.14.2
 pydoll-python==3.0.1
+gologin==2026.11.23
 
 # files
 aiofiles>=25.1.0
