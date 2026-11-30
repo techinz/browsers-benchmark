@@ -32,9 +32,9 @@ class KameleoEngine(PlaywrightBase):
         """
         Initialize the KameleoEngine with the given parameters
 
-        Every start creates a fresh profile from a Kameleo Windows/Chrome fingerprint, launches it in Kameleo's
-        Chroma browser and deletes exactly that profile on stop. Requires Kameleo (desktop app or Docker image)
-        running with its Local API.
+        Every start creates a fresh profile from a Kameleo Linux/Chrome fingerprint (the OS it really runs on),
+        launches it in Kameleo's Chroma browser and deletes exactly that profile on stop. Requires Kameleo (desktop app
+        or Docker image) running with its Local API.
 
         :param name: Name of the engine instance
         :param base_url: Kameleo Local API URL
@@ -82,7 +82,7 @@ class KameleoEngine(PlaywrightBase):
     def _create_profile(self) -> str:
         """Create a fresh profile for this run and return its ID"""
 
-        fingerprints = self._call("GET", "/fingerprints?deviceType=desktop&osFamily=windows&browserProduct=chrome")
+        fingerprints = self._call("GET", "/fingerprints?deviceType=desktop&osFamily=linux&browserProduct=chrome")
         suffix = "".join(secrets.choice(string.ascii_lowercase + string.digits) for _ in range(6))
         profile: dict = {
             "fingerprintId": random.choice(fingerprints)["id"],

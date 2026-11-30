@@ -26,8 +26,8 @@ class ShardBrowserEngine(PlaywrightBase):
         """
         Initialize the ShardBrowserEngine with the given parameters
 
-        Every start creates a fresh Windows profile from the bundled fingerprint library, with timezone,
-        language and geolocation set to follow the proxy (the launcher's auto mode), and drops it on stop.
+        Every start creates a fresh Linux profile (the OS it really runs on) from the bundled fingerprint library,
+        with timezone, language and geolocation set to follow the proxy (the launcher's auto mode), and drops it on stop.
 
         :param name: Name of the engine instance
         :param headless: Whether to run the browser in headless mode
@@ -60,7 +60,7 @@ class ShardBrowserEngine(PlaywrightBase):
 
         self._profiles_dir = tempfile.mkdtemp(prefix="shardbrowser-")
         sdk = ShardX(profiles_dir=self._profiles_dir)
-        profile = await asyncio.to_thread(sdk.create_profile, platform="Win")
+        profile = await asyncio.to_thread(sdk.create_profile, platform="Lin")
 
         # auto geolocation: timezone, language and coordinates follow the proxy's exit
         profile.config["timezone"] = "auto"

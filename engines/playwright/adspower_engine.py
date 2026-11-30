@@ -70,7 +70,7 @@ class AdsPowerEngine(PlaywrightBase):
                 "audio": "1",
                 "screen_resolution": "random",
                 "random_ua": {
-                    "ua_system_version": ["Windows 10", "Windows 11"]
+                    "ua_system_version": ["Linux"]  # the OS it really runs on
                 },
             },
         }

@@ -58,7 +58,8 @@ class CamoufoxEngine(PlaywrightBase):
                 browser_options["proxy"]["username"] = self.proxy["username"]
                 browser_options["proxy"]["password"] = self.proxy["password"]
 
-        self.camoufox = AsyncCamoufox(headless=self.headless, geoip=True, **browser_options)
+        # os: the identity follows the OS it really runs on (by default Camoufox picks Windows, macOS or Linux at random)
+        self.camoufox = AsyncCamoufox(headless=self.headless, geoip=True, os="linux", **browser_options)
         await self.camoufox.start()
 
         self.browser = self.camoufox.browser
