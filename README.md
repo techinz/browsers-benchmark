@@ -410,6 +410,9 @@ Note: If the IP is your proxy's IP - good, your real IP - bad (applicapable only
    patchright install chromium
    ```
 
+   **CloakBrowser** *(optional)*  
+   CloakBrowser needs a license key: set `CLOAKBROWSER_LICENSE_KEY` in `.env`
+
    **AdsPower** *(optional)*  
    1. Download and install [AdsPower](https://www.adspower.com/download) desktop app
    2. Open AdsPower, go to **Settings → API** and enable the local API
@@ -480,6 +483,9 @@ ADSPOWER_GROUP_ID=
 DOLPHIN_API_TOKEN=your_api_token_here
 DOLPHIN_LOCAL_API_URL=http://localhost:3001
 DOLPHIN_BROWSER_VERSION=158
+
+# CloakBrowser (optional — only needed if running the cloakbrowser engines)
+CLOAKBROWSER_LICENSE_KEY=
 
 # Kameleo (optional — only needed if running the kameleo engines)
 KAMELEO_BASE_URL=http://localhost:5050

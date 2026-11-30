@@ -18,6 +18,7 @@ class CloakBrowserEngine(PlaywrightBase):
 
             user_agent: Optional[str] = None,
             headless: bool = True,
+            license_key: str = "",
 
             proxy: Optional[Dict[str, str]] = None,
             **kwargs
@@ -28,11 +29,13 @@ class CloakBrowserEngine(PlaywrightBase):
         :param name: Name of the engine instance
         :param user_agent: Custom user agent string
         :param headless: Whether to run the browser in headless mode
+        :param license_key: CloakBrowser license key (CLOAKBROWSER_LICENSE_KEY env var is used if empty)
         :param proxy: Proxy settings, if any
         """
 
         browser_type: Literal['chromium', 'firefox', 'webkit'] = 'chromium'
         super().__init__(name, browser_type, user_agent, headless, proxy)
+        self._license_key = license_key
 
     async def start(self) -> None:
         """Initialize and start the browser"""
@@ -60,6 +63,8 @@ class CloakBrowserEngine(PlaywrightBase):
             "geoip": True,
             "args": ["--fingerprint-noise=false", "--fingerprint-storage-quota=100000"]
         }
+        if self._license_key:
+            browser_options["license_key"] = self._license_key
 
         if proxy:
             browser_options["proxy"] = proxy

@@ -81,11 +81,13 @@ class EnginesSettings(BaseSettings):
             },
             {
                 "class": CloakBrowserEngine,
-                "params": {"headless": True, "name": "cloakbrowser_headless"}
+                "params": {"headless": True, "name": "cloakbrowser_headless",
+                           "license_key": settings.CLOAKBROWSER_LICENSE_KEY}
             },
             {
                 "class": CloakBrowserEngine,
-                "params": {"headless": False, "name": "cloakbrowser"}
+                "params": {"headless": False, "name": "cloakbrowser",
+                           "license_key": settings.CLOAKBROWSER_LICENSE_KEY}
             },
             {
                 "class": ClearcoteEngine,
