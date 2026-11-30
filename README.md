@@ -99,7 +99,8 @@ Each engine also gets a **detection risk** (0 - human, 100 - bot): the average o
 
 ## 📊 Sample Results
 This benchmark provides detailed comparative analysis. Here's an excerpt from a recent test run (more in <a href="results/example">results/example</a>):  
-<i>IPs in this example are hidden: the machine's real IP is shown as REAL_IP, proxy exit IPs as PROXY_IP. All engines ran on the same Linux server (no GPU, virtual display)</i>  
+<i>All engines ran on the same Linux server without a GPU (headed browsers on a virtual display), the setup most large-scale automation runs on. Results on a desktop with a GPU can differ, mostly for headed Chromium engines, which get no WebGL here</i>  
+<i>IPs in this example are hidden: the machine's real IP is shown as REAL_IP, proxy exit IPs as PROXY_IP</i>  
 <i>Engines that let you pick the fingerprint OS (AdsPower, Dolphin Anty, Kameleo, GoLogin, ShardBrowser, Camoufox) present Linux, the OS they really run on. Octo Browser (no Linux option) and Surfsky present Windows, the rest keep their default identity</i>  
 <i>AdsPower, Dolphin Anty, Kameleo and Octo Browser start the browser themselves, outside the benchmark's process tree, so their memory and CPU numbers only cover part of the browser and can't be compared with the other engines. Surfsky runs in the cloud, so it has no local memory and CPU numbers</i>  
 <i>Proxy IP in this example is different for each engine</i>
