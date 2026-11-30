@@ -33,6 +33,8 @@ class Target(BaseModel):
     url: str = Field(..., description="Target URL")
     check_function: str = Field(..., description="Function name to check the target")
     description: str = Field(default="", description="Target description")
+    attempts: int = Field(default=1, ge=1, description="Sessions to test in, each with a fresh profile and proxy "
+                                                        "session; the result is the majority of them")
 
     model_config = {"extra": "ignore"}
 
@@ -100,7 +102,8 @@ class BypassTargetsSettings(BaseModel):
                 name="reddit",
                 url="https://www.reddit.com/",
                 check_function="check_reddit_bypass",
-                description="Reddit bypass test"
+                description="Reddit bypass test (its blocks vary between proxy sessions)",
+                attempts=3
             ),
         ]
     )

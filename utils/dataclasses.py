@@ -20,6 +20,8 @@ class BypassTestResult:
     bypass: bool = False
     error: Optional[str] = None
     performance: PerformanceMetrics = field(default_factory=PerformanceMetrics)
+    # per-session results of a target tested in several sessions (None - the attempt failed with an error)
+    attempts: List[Optional[bool]] = field(default_factory=list)
 
 
 @dataclass

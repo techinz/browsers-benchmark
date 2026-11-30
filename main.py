@@ -51,7 +51,8 @@ async def navigate_with_retry(engine: BrowserEngine, url: str, retries: int = 2)
 async def test_bypass_target(
         engine: BrowserEngine,
         target: Dict[str, Any],
-        screenshots_path: str
+        screenshots_path: str,
+        screenshot_name: Optional[str] = None
 ) -> BypassTestResult:
     """
     Test a single bypass target
@@ -59,6 +60,7 @@ async def test_bypass_target(
     :param engine: The browser engine to use
     :param target: The target configuration to test
     :param screenshots_path: Path to save screenshots
+    :param screenshot_name: Screenshot file name (defaults to the target name)
     """
 
     logger.info(f"Testing {engine.name} against {target['name']}...")
@@ -98,7 +100,7 @@ async def test_bypass_target(
             result.error = str(e)
             logger.warning(f'{engine.name} failed bypass test for {target["name"]}: {e}')
 
-    await take_screenshot(engine, screenshots_path, target["name"])
+    await take_screenshot(engine, screenshots_path, screenshot_name or target["name"])
 
     return result
 
@@ -211,6 +213,57 @@ async def run_detection_test(
     return result
 
 
+async def repeat_bypass_target(
+        engine_cls,
+        engine_params: Dict[str, Any],
+        target: Dict[str, Any],
+        result: BypassTestResult,
+        screenshots_path: str
+) -> None:
+    """
+    Test a target again in fresh sessions (new profile and proxy session each) and set the result to the majority
+
+    :param engine_cls: The browser engine class to instantiate
+    :param engine_params: Parameters of the engine's main session (its result is the first attempt)
+    :param target: The target configuration to test
+    :param result: Result of the first attempt, updated in place
+    :param screenshots_path: Path to save screenshots
+    """
+
+    outcomes = [result]
+    for attempt in range(2, target["attempts"] + 1):
+        params = dict(engine_params)
+        if params.get("proxy"):
+            proxy = proxy_manager.get_proxy_by_protocol(engine_cls(**params).supported_proxy_protocols)
+            if not proxy:
+                logger.error(f"No proxy left for attempt {attempt} of {target['name']}, using {len(outcomes)} attempt(s)")
+                break
+            params["proxy"] = proxy
+
+        engine = engine_cls(**params)
+        logger.info(f"Testing {engine.name} against {target['name']} in a new session (attempt {attempt})...")
+        try:
+            await engine.start()
+            outcome = await asyncio.wait_for(
+                test_bypass_target(engine, target, screenshots_path, f"{target['name']}_{attempt}"), TARGET_TIMEOUT_S)
+        except Exception as e:
+            logger.warning(f"{engine.name} failed attempt {attempt} of {target['name']}: {e}")
+            outcome = BypassTestResult(target=target["name"], url=target["url"], error=str(e) or type(e).__name__)
+        finally:
+            try:
+                await engine.stop()
+            except Exception as e:
+                logger.error(f"Error stopping engine {engine.name}: {e}")
+        outcomes.append(outcome)
+
+    result.attempts = [None if o.error else o.bypass for o in outcomes]
+    finished = [a for a in result.attempts if a is not None]
+    if finished:
+        result.bypass = sum(finished) * 2 > len(finished)
+        result.error = None
+    logger.info(f"{engine_params.get('name')} on {target['name']}: passed {sum(finished)}/{len(finished)} sessions")
+
+
 async def run_benchmark_for_engine(
         engine_cls,
         engine_params: Dict[str, Any],
@@ -299,20 +352,27 @@ async def run_benchmark_for_engine(
         logger.error(f"Critical error during benchmark for {engine.name}: {e}")
         results.error = str(e)
     finally:
-        # calculate final metrics
-        avg_memory, avg_cpu, bypass_rate = calculate_metrics(
-            results.bypass_targets_results, memory_readings, cpu_readings
-        )
-        results.average_memory_mb = avg_memory
-        results.average_cpu_percent = avg_cpu
-        results.bypass_rate = bypass_rate
-
         # cleanup
         try:
             await engine.stop()
             logger.info(f"Stopped {engine.name} engine")
         except Exception as e:
             logger.error(f"Error stopping engine {engine.name}: {e}")
+
+    # targets tested in several sessions: the main session was the first one, the rest run after it
+    # (resource usage is measured in the main session only)
+    if not results.error:
+        for target, bypass_result in zip(bypass_targets, results.bypass_targets_results):
+            if target.get("attempts", 1) > 1:
+                await repeat_bypass_target(engine_cls, engine_params, target, bypass_result, engine_screenshots_path)
+
+    # calculate final metrics
+    avg_memory, avg_cpu, bypass_rate = calculate_metrics(
+        results.bypass_targets_results, memory_readings, cpu_readings
+    )
+    results.average_memory_mb = avg_memory
+    results.average_cpu_percent = avg_cpu
+    results.bypass_rate = bypass_rate
 
     return results
 

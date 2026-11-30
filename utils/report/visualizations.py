@@ -217,8 +217,16 @@ def _create_protection_heatmap_subplot(df: pd.DataFrame, engines: List[str]) -> 
         heatmap_data = heatmap_data.reindex(engines)
         heatmap_data = heatmap_data.astype(float)
 
-    sns.heatmap(heatmap_data, annot=True, cmap="RdYlGn", vmin=0, vmax=1,
-                fmt=".2f", linewidths=0.5, cbar_kws={"shrink": 0.8})
+    # targets tested in several sessions show how many of them passed
+    annotations = heatmap_data.map(lambda value: f"{value:.2f}")
+    if "attempts" in df.columns:
+        for _, row in df.iterrows():
+            finished = [a for a in row["attempts"] if a is not None] if isinstance(row["attempts"], list) else []
+            if len(finished) > 1:
+                annotations.loc[row["engine"], row["protection_type"]] = f"{sum(finished)}/{len(finished)}"
+
+    sns.heatmap(heatmap_data, annot=annotations, cmap="RdYlGn", vmin=0, vmax=1,
+                fmt="", linewidths=0.5, cbar_kws={"shrink": 0.8})
     plt.title("Bypass Rate by Protection Type", fontsize=16)
     plt.tight_layout()
 

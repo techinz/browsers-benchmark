@@ -25,7 +25,7 @@ Modern web applications use advanced bot detection like Cloudflare, DataDome, an
 - **Akamai**
 - **PerimeterX / HUMAN Security**
 - **Kasada**
-- **Reddit**
+- **Reddit** - the feed has to load more posts too; tested in 3 sessions (fresh profile and proxy session each), passes if most of them pass
 - <i>More systems coming soon</i>
 
 ### Bot Detection Tests
@@ -525,6 +525,7 @@ The codebase follows a modular architecture for extensibility:
         description="Custom site protection test"
     )
     ```
+   Set `attempts=3` if the site's blocks vary between sessions: the target is then also tested in two fresh sessions (new profile and proxy session each) and counts as bypassed if most of them pass.
 2. Create a check function for the target in `utils/targets/check_bypass`, for example in a file named `custom_bypass.py`:
     ```python
     from engines.base import BrowserEngine

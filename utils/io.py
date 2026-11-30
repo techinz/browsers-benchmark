@@ -52,6 +52,7 @@ def save_results(results: BenchmarkResults, result_path: str) -> str:
                 "target": r.target,
                 "url": r.url,
                 "bypass": r.bypass,
+                "attempts": r.attempts,
                 "error": r.error,
                 "load_time_ms": r.performance.load_time_ms,
                 "memory_mb": r.performance.memory_mb,
