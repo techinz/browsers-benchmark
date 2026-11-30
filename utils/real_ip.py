@@ -1,12 +1,14 @@
+import ipaddress
 import json
 import logging
 import re
-from typing import Optional
+from typing import Iterable, Optional
 from urllib.request import ProxyHandler, build_opener
 
 logger = logging.getLogger(__name__)
 
 REAL_IP_PLACEHOLDER = "REAL_IP"
+PROXY_IP_PLACEHOLDER = "PROXY_IP"
 
 _real_ip: Optional[str] = None
 
@@ -45,6 +47,24 @@ def mask_real_ip(text: str) -> str:
     if not _real_ip:
         return text
     return re.sub(rf"(?<![\d.]){_real_ip_pattern()}(?!\d|\.\d)", REAL_IP_PLACEHOLDER, text)
+
+
+def is_proxy_ip(value: Optional[str]) -> bool:
+    """Whether a value is a public IP address other than the real one (a proxy's exit IP)"""
+
+    try:
+        ip = ipaddress.ip_address(str(value).strip())
+    except ValueError:
+        return False
+    return ip.is_global and str(ip) != _real_ip
+
+
+def mask_proxy_ips(text: str, proxy_ips: Iterable[str]) -> str:
+    """Replace the given proxy exit IPs in text with the placeholder"""
+
+    for ip in proxy_ips:
+        text = re.sub(rf"(?<![\d.:]){re.escape(ip)}(?![\d:]|\.\d)", PROXY_IP_PLACEHOLDER, text)
+    return text
 
 
 def mask_real_ip_js() -> Optional[str]:

@@ -3,7 +3,7 @@ import os
 
 from config.settings import settings
 from utils.dataclasses import BenchmarkResults
-from utils.real_ip import mask_real_ip
+from utils.real_ip import is_proxy_ip, mask_proxy_ips, mask_real_ip
 
 
 def create_directory_structure(timestamp: str) -> tuple[str, str, str]:
@@ -99,8 +99,10 @@ def save_results(results: BenchmarkResults, result_path: str) -> str:
 
     all_results = existing_results + [results_dict]
 
+    # IPs are stored as placeholders: the machine's real IP (WebRTC leaks, no-proxy engines) and proxy exits
+    proxy_ips = {ip for r in results.browser_data_targets_results for ip in (r.ip, r.creepjs_webrtc_ip)
+                 if is_proxy_ip(ip)}
     with open(results_file, "w") as f:
-        # never store the machine's real IP (WebRTC leaks, no-proxy engines), only a placeholder
-        f.write(mask_real_ip(json.dumps(all_results, indent=2)))
+        f.write(mask_proxy_ips(mask_real_ip(json.dumps(all_results, indent=2)), proxy_ips))
 
     return results_file
