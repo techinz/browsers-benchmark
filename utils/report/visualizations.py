@@ -226,7 +226,9 @@ def _create_protection_heatmap_subplot(df: pd.DataFrame, engines: List[str]) -> 
                 annotations.loc[row["engine"], row["protection_type"]] = f"{sum(finished)}/{len(finished)}"
 
     sns.heatmap(heatmap_data, annot=annotations, cmap="RdYlGn", vmin=0, vmax=1,
-                fmt="", linewidths=0.5, cbar_kws={"shrink": 0.8})
+                fmt="", linewidths=0.5, cbar_kws={"shrink": 0.8},
+                xticklabels=True, yticklabels=True)  # label every row, seaborn skips some when there are many
+    plt.gca().tick_params(axis="y", labelsize=8)
     plt.title("Bypass Rate by Protection Type", fontsize=16)
     plt.tight_layout()
 
