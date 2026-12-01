@@ -23,6 +23,7 @@ from engines.playwright.playwright_engine import PlaywrightEngine
 from engines.playwright.tf_playwright_stealth_engine import TfPlaywrightStealthEngine
 from engines.selenium.selenium_engine import SeleniumEngine
 from engines.pydoll.pydoll_engine import PydollEngine
+from engines.diting.diting_engine import DitingEngine
 
 
 class EngineConfig(BaseModel):
@@ -165,6 +166,10 @@ class EnginesSettings(BaseSettings):
             {
                 "class": PydollEngine,
                 "params": {"headless": False, "name": "pydoll-chrome", "browser_type": "chrome"}
+            },
+            {
+                "class": DitingEngine,
+                "params": {"headless": True, "name": "diting_headless"}
             },
             {
                 "class": SeleniumbaseEngine,
