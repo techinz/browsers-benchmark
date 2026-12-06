@@ -3,32 +3,71 @@
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-A toolkit for testing browser automation engines against modern web protection systems. It checks how well each engine can bypass bot detection and measures their speed, resource usage, and resistance to fingerprinting.
+<a href="https://undetectedlabs.com/benchmark"><img width="100%" alt="Stock Playwright in headless Chrome scores 0.1 and gets caught by 9 of 9 bot tests; invisible-playwright scores 89.2 and opens 80% of protected sites" src=".github/assets/benchmark-hero.png" /></a>
 
-<i>(Need some help with <b>Automation</b>? You can  <a href="https://automation.techinz.dev">hire me</a> for custom development or consulting!)</i>
+This benchmark runs browser automation engines and antidetect browsers against real anti-bot systems (Cloudflare, DataDome, Akamai, Kasada, PerimeterX and others) and 9 public bot detection tests. Each setup gets a score out of 100, plus its memory and CPU use.
 
-## 🎯 Overview
-Modern web applications use advanced bot detection like Cloudflare, DataDome, and Imperva to block automated access. This benchmark suite shows how different browser automation engines handle these defenses:
-- **Bypass Success Rate**: Effectiveness against major protection systems
-- **Performance Metrics**: Memory usage, CPU consumption, and page load times
-- **Bot Detection Tests**: How 9 public bot/fingerprint test sites classify each engine (human, suspicious or bot)
-- **Fingerprinting Resistance**: reCAPTCHA v3 scores
-- **Network Analysis**: IP detection (proxy validation) and WebRTC leak testing
+## 📊 Results
 
-## 🚀 Key Features
-### Protection System Testing
+**Full results of every run are at [undetectedlabs.com/benchmark](https://undetectedlabs.com/benchmark).** This README keeps only the top 10. The site has the rest:
+
+- all 40 setups, filterable by headed or headless and open source or proprietary
+- every protected site for every engine, with a screenshot of the page the engine got
+- [any two setups side by side](https://undetectedlabs.com/benchmark/compare)
+- [a separate ranking of antidetect browsers](https://undetectedlabs.com/benchmark/antidetect-browsers): AdsPower, Dolphin Anty, Kameleo, Octo Browser, GoLogin and Surfsky
+- what changed since the previous run
+
+Top 10 from the December 1, 2026 run:
+
+| # | Setup | Score | Bypass rate | Caught by bot tests |
+|--:|-------|------:|------------:|--------------------:|
+| 1 | invisible-playwright, headless | 89.2 | 80% | 0 of 9 |
+| 2 | invisible-playwright | 88.1 | 80% | 0 of 9 |
+| 3 | Camoufox, headless | 86.3 | 80% | 0 of 9 |
+| 4 | Camoufox | 81.2 | 70% | 0 of 9 |
+| 5 | ShardBrowser, headless | 78.1 | 70% | 0 of 9 |
+| 6 | Clearcote, headless | 77.8 | 70% | 0 of 9 |
+| 7 | Dolphin Anty | 76.2 | 80% | 1 of 9 |
+| 8 | Kameleo (Chroma) | 75.7 | 70% | 0 of 9 |
+| 9 | Octo Browser | 73.9 | 70% | 0 of 9 |
+| 10 | Dolphin Anty, headless | 73.7 | 70% | 1 of 9 |
+
+The score is the average of the bypass rate and 100 minus the detection risk. All runs happen on a Linux server without a GPU.
+
+**[See all 40 setups, per-site results and screenshots →](https://undetectedlabs.com/benchmark)**
+
+## 🧰 Free tools on undetectedlabs.com
+
+The benchmark is one part of the site. The rest is free tools for checking your own scraper or browser, no sign-up:
+
+- [Anti-bot Detector](https://undetectedlabs.com/tools/detector) - paste a URL to see which anti-bot the site uses and which browsers from the benchmark get past it
+- [Stealth Check](https://undetectedlabs.com/tools/stealth) - open it from your automation to find leaks (CDP, webdriver, workers) and how to fix them
+- [Fingerprint Echo](https://undetectedlabs.com/tools/echo) - JA4, HTTP/2 fingerprint and header order of your client, next to a real browser of the same version
+- [Proxy Checker](https://undetectedlabs.com/tools/proxy) - network type, proxy and VPN flags, ASN and location of your IP, and whether your browser or DNS gives the proxy away
+- [CAPTCHA Score Tester](https://undetectedlabs.com/tools/captcha) - the reCAPTCHA v3 score and Turnstile result your browser gets
+- [Solver directory](https://undetectedlabs.com/solvers) - which services solve which captcha or anti-bot, with prices side by side
+- [Anti-bot guides](https://undetectedlabs.com/guides) and [anti-bot by site](https://undetectedlabs.com/sites) - how DataDome, Cloudflare, Akamai, PerimeterX and Kasada catch bots, and which one a given site runs
+
+<i>Need it built for you? [Custom scraping and automation](https://undetectedlabs.com/custom-scraping).</i>
+
+## 🚀 What it tests
+### Protection systems
 - **Cloudflare** 
 - **DataDome**   
 - **Amazon** 
 - **Google Search** 
-- **Ticketmaster (Imperva)**
+- **Ticketmaster (Kasada)**
 - **Akamai**
 - **PerimeterX / HUMAN Security**
-- **Kasada**
+- **Kasada (Wizz Air)** - AWS WAF CAPTCHA in front
 - **Reddit** - the feed has to load more posts too; tested in 3 sessions (fresh profile and proxy session each), passes if most of them pass
 - <i>More systems coming soon</i>
 
-### Bot Detection Tests
+
+### Bot detection tests
+<details>
+<summary>9 public test sites, and how their verdicts are counted</summary>
+
 Each site's own verdict is used, mapped to ✅ looks human, ⚠️ suspicious or ❌ detected as bot:
 - **CleanTalk** - Human Score (80+ human, 50-79 needs review, below 50 bot)
 - **Scrapfly** - automation signals (any DETECTED - bot, any SUSPICIOUS - suspicious)
@@ -43,8 +82,9 @@ Each site's own verdict is used, mapped to ✅ looks human, ⚠️ suspicious or
 Pages are only read (and buttons clicked) through JavaScript, the same way for every engine, so there is no real mouse movement - sites that score interaction see none.
 
 Each engine also gets a **detection risk** (0 - human, 100 - bot): the average over the tests of the site's own score where it has one (CleanTalk, APIVoid, CreepJS, Fingerprint-Scan), otherwise its verdict (✅ 0, ⚠️ 50, ❌ 100). It ranks the engines, so a suspicious result counts too, not only an outright detection.
+</details>
 
-### Browser Engine Support
+### Browser engines
 - <a href="https://www.adspower.com">**AdsPower**</a> - <b>(Proprietary)</b> Anti-detect browser with per-profile fingerprinting. Requires AdsPower desktop app running locally and an API key.
 - <a href="https://dolphin-anty.com">**Dolphin Anty**</a> - <b>(Proprietary)</b> Anti-detect browser with fingerprints generated by Dolphin. Requires the Dolphin Anty app running and an API token (paid plan).
 - <a href="https://kameleo.io">**Kameleo**</a> - <b>(Proprietary)</b> Anti-detect browser (Chroma kernel) driven through its Local API. The free plan is enough; runs from the desktop app or its Docker image.
@@ -65,11 +105,6 @@ Each engine also gets a **detection risk** (0 - human, 100 - bot): the average o
 - <a href="https://github.com/cdpdriver/zendriver">**ZenDriver**</a> - <b>(Open-Source)</b> NoDriver-based
 - <a href="https://github.com/autoscrape-labs/pydoll">**PyDoll**</a> - <b>(Open-Source)</b> Asynchronous browser automation framework using Chrome DevTools Protocol (CDP) directly
 - <i>More engines coming soon. What engine should I add next?</i>
-
-### Analytics
-- Automated report generation with visualizations
-- Performance profiling and resource usage tracking
-- Exportable results in JSON and Markdown formats
 
 ## 🔒 **Important: Proxy Requirements**
 **Using a clean proxy is essential for accurate benchmark results.**
@@ -97,313 +132,6 @@ Each engine also gets a **detection risk** (0 - human, 100 - bot): the average o
 
 ---
 
-## 📊 Sample Results
-This benchmark provides detailed comparative analysis. Here's an excerpt from a recent test run (more in <a href="results/example">results/example</a>):  
-<i>All engines ran on the same Linux server without a GPU (headed browsers on a virtual display), the setup most large-scale automation runs on. Results on a desktop with a GPU can differ, mostly for headed Chromium engines, which get no WebGL here</i>  
-<i>IPs in this example are hidden: the machine's real IP is shown as REAL_IP, proxy exit IPs as PROXY_IP</i>  
-<i>Engines that let you pick the fingerprint OS (AdsPower, Dolphin Anty, Kameleo, GoLogin, ShardBrowser, Camoufox) present Linux, the OS they really run on. Octo Browser (no Linux option) and Surfsky present Windows, the rest keep their default identity</i>  
-<i>AdsPower, Dolphin Anty, Kameleo and Octo Browser start the browser themselves, outside the benchmark's process tree, so their memory and CPU numbers only cover part of the browser and can't be compared with the other engines. Surfsky runs in the cloud, so it has no local memory and CPU numbers</i>  
-<i>Proxy IP in this example is different for each engine</i>
-
-## Overall Ranking
-Overall score is the average of the bypass rate and 100 minus the detection risk (see Bot Detection Tests), both weighted equally.
-
-| Engine | Overall score | Bypass Rate (%) | Detected by | Detection risk |
-|-----------------|--------------:|----------------:|------------:|---------------:|
-| invisible-playwright_headless | 89.2 | 80.0 | 0/9 | 2 |
-| invisible-playwright | 88.1 | 80.0 | 0/9 | 4 |
-| camoufox_headless | 86.3 | 80.0 | 0/9 | 7 |
-| camoufox | 81.2 | 70.0 | 0/9 | 8 |
-| shardbrowser_headless | 78.1 | 70.0 | 0/9 | 14 |
-| clearcote_headless | 77.8 | 70.0 | 0/9 | 14 |
-| dolphin_anty | 76.2 | 80.0 | 1/9 | 28 |
-| kameleo_chroma | 75.7 | 70.0 | 0/9 | 19 |
-| octo_browser | 73.9 | 70.0 | 0/9 | 22 |
-| dolphin_anty_headless | 73.7 | 70.0 | 1/9 | 23 |
-| shardbrowser | 73.2 | 70.0 | 1/9 | 24 |
-| clearcote | 70.6 | 70.0 | 2/9 | 29 |
-| cloakbrowser | 70.3 | 50.0 | 0/9 | 9 |
-| patchright | 69.7 | 70.0 | 1/9 | 31 |
-| kameleo_chroma_headless | 69.4 | 60.0 | 0/9 | 21 |
-| cloakbrowser_headless | 69.2 | 50.0 | 0/9 | 12 |
-| pydoll-chrome | 68.9 | 70.0 | 1/9 | 32 |
-| gologin | 66.9 | 50.0 | 0/8 | 16 |
-| adspower | 65.8 | 60.0 | 1/9 | 28 |
-| zendriver-chrome | 65.8 | 60.0 | 1/9 | 28 |
-| gologin_headless | 64.7 | 50.0 | 0/9 | 21 |
-| nodriver-chrome | 64.7 | 60.0 | 2/9 | 31 |
-| surfsky | 63.2 | 50.0 | 0/9 | 24 |
-| adspower_headless | 62.9 | 50.0 | 1/9 | 24 |
-| seleniumbase-cdp-chrome | 60.8 | 50.0 | 1/9 | 28 |
-| zendriver-chrome_headless | 58.1 | 70.0 | 5/9 | 54 |
-| octo_browser_headless | 58.1 | 50.0 | 2/9 | 34 |
-| selenium-chrome__no_proxy | 44.1 | 60.0 | 6/9 | 72 |
-| tf-playwright-stealth-chromium | 37.2 | 30.0 | 5/9 | 56 |
-| tf-playwright-stealth-chromium_headless | 37.2 | 30.0 | 5/9 | 56 |
-| playwright-firefox | 36.4 | 60.0 | 9/9 | 87 |
-| playwright-firefox_headless | 36.4 | 60.0 | 9/9 | 87 |
-| playwright-chrome | 31.5 | 50.0 | 8/9 | 87 |
-| tf-playwright-stealth-firefox | 26.1 | 40.0 | 8/9 | 88 |
-| tf-playwright-stealth-firefox_headless | 21.1 | 30.0 | 8/9 | 88 |
-| pydoll-chrome_headless | 10.1 | 10.0 | 8/9 | 90 |
-| selenium-chrome_headless__no_proxy | 8.4 | 10.0 | 9/9 | 93 |
-| nodriver-chrome_headless | 6.9 | 0.0 | 8/9 | 86 |
-| patchright_headless | 5.1 | 0.0 | 8/9 | 90 |
-| playwright-chrome_headless | 0.1 | 0.0 | 9/9 | 100 |
-
-
-## Bot Detection Tests
-✅ looks human · ⚠️ suspicious · ❌ detected as bot · ❔ test didn't finish (not counted)
-
-Risk (0 - human, 100 - bot) is the average over the tests: the site's own score where it has one (CleanTalk: 100 - Human Score, APIVoid: risk score, CreepJS: headless/stealth %, Fingerprint-Scan: bot score), otherwise its verdict (✅ 0, ⚠️ 50, ❌ 100). Engines are sorted by it.
-
-| Engine | cleantalk | scrapfly | browserscan | apivoid | pixelscan | sannysoft | creepjs_headless | deviceandbrowserinfo | fingerprint_scan | Detected by | Risk |
-|-----------------|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|------------:|-----:|
-| invisible-playwright_headless | ✅ score 100 | ✅ 14/14 safe | ✅ 17/17 normal | ✅ risk 0 | ✅ 69/69 clear | ✅ 30/30 passed | ✅ headless 0%, stealth 0% | ✅ human | ⚠️ bot score 15 | 0/9 | 2 |
-| invisible-playwright | ✅ score 100 | ✅ 14/14 safe | ✅ 17/17 normal | ✅ risk 20 | ✅ 69/69 clear | ✅ 30/30 passed | ✅ headless 0%, stealth 0% | ✅ human | ⚠️ bot score 15 | 0/9 | 4 |
-| camoufox_headless | ✅ score 100 | ✅ 14/14 safe | ✅ 17/17 normal | ⚠️ risk 45 | ✅ 68/68 clear | ✅ 30/30 passed | ✅ headless 0%, stealth 0% | ✅ human | ⚠️ bot score 21 | 0/9 | 7 |
-| camoufox | ✅ score 100 | ✅ 14/14 safe | ✅ 17/17 normal | ⚠️ risk 48 | ✅ 68/68 clear | ✅ 30/30 passed | ✅ headless 0%, stealth 0% | ✅ human | ⚠️ bot score 21 | 0/9 | 8 |
-| cloakbrowser | ✅ score 100 | ⚠️ 1 suspicious | ✅ 17/17 normal | ✅ risk 20 | ✅ 92/92 clear | ✅ 31/31 passed | ✅ headless 0%, stealth 0% | ✅ human | ⚠️ bot score 15 | 0/9 | 9 |
-| cloakbrowser_headless | ✅ score 100 | ⚠️ 1 suspicious | ✅ 17/17 normal | ✅ risk 10 | ✅ 92/92 clear | ✅ 31/31 passed | ✅ headless 0%, stealth 0% | ✅ human | ⚠️ bot score 45 | 0/9 | 12 |
-| shardbrowser_headless | ✅ score 100 | ⚠️ 1 suspicious | ✅ 17/17 normal | ⚠️ risk 43 | ✅ 90/90 clear | ✅ 31/31 passed | ✅ headless 0%, stealth 0% | ✅ human | ⚠️ bot score 31 | 0/9 | 14 |
-| clearcote_headless | ✅ score 100 | ⚠️ 1 suspicious | ✅ 17/17 normal | ⚠️ risk 53 | ✅ 101/101 clear | ✅ 31/31 passed | ✅ headless 0%, stealth 0% | ✅ human | ⚠️ bot score 26 | 0/9 | 14 |
-| gologin | ✅ score 100 | ⚠️ 1 suspicious | ✅ 17/17 normal | ❔ error | ✅ 101/101 clear | ✅ 31/31 passed | ✅ headless 0%, stealth 0% | ✅ human | ⚠️ bot score 79 | 0/8 | 16 |
-| kameleo_chroma | ✅ score 100 | ⚠️ 1 suspicious | ✅ 17/17 normal | ✅ risk 33 | ✅ 90/90 clear | ✅ 31/31 passed | ✅ headless 0%, stealth 0% | ✅ human | ⚠️ bot score 84 | 0/9 | 19 |
-| gologin_headless | ✅ score 100 | ⚠️ 1 suspicious | ✅ 17/17 normal | ⚠️ risk 53 | ✅ 101/101 clear | ✅ 31/31 passed | ✅ headless 0%, stealth 0% | ✅ human | ⚠️ bot score 82 | 0/9 | 21 |
-| kameleo_chroma_headless | ✅ score 100 | ⚠️ 1 suspicious | ✅ 17/17 normal | ⚠️ risk 58 | ✅ 89/89 clear | ✅ 31/31 passed | ✅ headless 0%, stealth 0% | ✅ human | ⚠️ bot score 82 | 0/9 | 21 |
-| octo_browser | ✅ score 100 | ⚠️ 1 suspicious | ✅ 17/17 normal | ⚠️ risk 60 | ✅ 93/93 clear | ✅ 31/31 passed | ✅ headless 0%, stealth 0% | ✅ human | ⚠️ bot score 90 | 0/9 | 22 |
-| dolphin_anty_headless | ✅ score 100 | ⚠️ 1 suspicious | ✅ 17/17 normal | ⚠️ risk 53 | ✅ 90/90 clear | ✅ 31/31 passed | ✅ headless 0%, stealth 0% | ✅ human | ❌ bot score 100 | 1/9 | 23 |
-| surfsky | ✅ score 100 | ⚠️ 1 suspicious | ✅ 17/17 normal | ⚠️ risk 65 | ✅ 93/93 clear | ✅ 31/31 passed | ✅ headless 0%, stealth 0% | ✅ human | ⚠️ bot score 97 | 0/9 | 24 |
-| shardbrowser | ✅ score 100 | ⚠️ 1 suspicious | ✅ 17/17 normal | ⚠️ risk 36 | ✅ 90/90 clear | ❌ 2 failed | ✅ headless 0%, stealth 0% | ✅ human | ⚠️ bot score 26 | 1/9 | 24 |
-| adspower_headless | ✅ score 100 | ⚠️ 1 suspicious | ✅ 17/17 normal | ❌ risk 68 | ✅ 102/102 clear | ✅ 31/31 passed | ✅ headless 0%, stealth 0% | ✅ human | ⚠️ bot score 100 | 1/9 | 24 |
-| dolphin_anty | ✅ score 100 | ⚠️ 1 suspicious | ✅ 17/17 normal | ⚠️ risk 36 | ✅ 90/90 clear | ❌ 2 failed | ✅ headless 0%, stealth 0% | ✅ human | ⚠️ bot score 62 | 1/9 | 28 |
-| adspower | ✅ score 100 | ⚠️ 1 suspicious | ✅ 17/17 normal | ✅ risk 21 | ✅ 102/102 clear | ❌ 2 failed | ✅ headless 0%, stealth 0% | ✅ human | ⚠️ bot score 84 | 1/9 | 28 |
-| seleniumbase-cdp-chrome | ✅ score 100 | ⚠️ 1 suspicious | ✅ 17/17 normal | ⚠️ risk 36 | ✅ 90/90 clear | ❌ 2 failed | ✅ headless 0%, stealth 0% | ✅ human | ⚠️ bot score 69 | 1/9 | 28 |
-| zendriver-chrome | ✅ score 100 | ⚠️ 1 suspicious | ✅ 17/17 normal | ⚠️ risk 36 | ✅ 90/90 clear | ❌ 2 failed | ✅ headless 0%, stealth 0% | ✅ human | ⚠️ bot score 69 | 1/9 | 28 |
-| clearcote | ✅ score 100 | ⚠️ 1 suspicious | ✅ 17/17 normal | ✅ risk 33 | ✅ 101/101 clear | ✅ 31/31 passed | ✅ headless 0%, stealth 0% | ❌ bot, 1 signal | ❌ bot score 76 | 2/9 | 29 |
-| patchright | ✅ score 100 | ⚠️ 1 suspicious | ✅ 17/17 normal | ✅ risk 26 | ✅ 90/90 clear | ❌ 2 failed | ✅ headless 0%, stealth 0% | ✅ human | ⚠️ bot score 99 | 1/9 | 31 |
-| nodriver-chrome | ✅ score 100 | ⚠️ 1 suspicious | ✅ 17/17 normal | ✅ risk 26 | ✅ 90/90 clear | ❌ 2 failed | ✅ headless 0%, stealth 0% | ✅ human | ❌ bot score 100 | 2/9 | 31 |
-| pydoll-chrome | ✅ score 100 | ⚠️ 1 suspicious | ✅ 17/17 normal | ⚠️ risk 41 | ✅ 90/90 clear | ❌ 2 failed | ✅ headless 0%, stealth 0% | ✅ human | ⚠️ bot score 99 | 1/9 | 32 |
-| octo_browser_headless | ✅ score 100 | ⚠️ 1 suspicious | ✅ 17/17 normal | ⚠️ risk 55 | ✅ 93/93 clear | ❌ 7 failed | ✅ headless 0%, stealth 0% | ✅ human | ❌ bot score 100 | 2/9 | 34 |
-| zendriver-chrome_headless | ✅ score 84 | ⚠️ 1 suspicious | ✅ 17/17 normal | ❌ risk 85 | ✅ 90/90 clear | ❌ 1 failed | ❌ headless 33%, stealth 0% | ❌ bot, 1 signal | ❌ bot score 100 | 5/9 | 54 |
-| tf-playwright-stealth-chromium | ✅ score 100 | ✅ 14/14 safe | ❌ robot | ❌ risk 100 | ❌ 3 not clear | ✅ 31/31 passed | ✅ headless 0%, stealth 0% | ❌ bot, 4 signals | ❌ bot score 100 | 5/9 | 56 |
-| tf-playwright-stealth-chromium_headless | ✅ score 100 | ✅ 14/14 safe | ❌ robot | ❌ risk 100 | ❌ 3 not clear | ✅ 31/31 passed | ✅ headless 0%, stealth 0% | ❌ bot, 4 signals | ❌ bot score 100 | 5/9 | 56 |
-| selenium-chrome__no_proxy | ⚠️ score 70 | ⚠️ 1 suspicious | ❌ robot, Selenium | ❌ risk 66 | ❌ 1 not clear | ❌ 2 failed | ✅ headless 0%, stealth 0% | ❌ bot, 2 signals | ❌ bot score 100 | 6/9 | 72 |
-| nodriver-chrome_headless | ⚠️ score 58 | ❌ 1 detected | ❌ robot | ❌ blocked (403) | ❌ 2 not clear | ❌ 4 failed | ❌ headless 33%, stealth 0% | ❌ bot, 2 signals | ❌ bot score 100 | 8/9 | 86 |
-| playwright-chrome | ⚠️ score 50 | ❌ 1 detected | ❌ robot, WebDriver | ❌ risk 100 | ❌ 2 not clear | ❌ 2 failed | ❌ headless 33%, stealth 0% | ❌ bot, 6 signals | ❌ bot score 100 | 8/9 | 87 |
-| playwright-firefox | ❌ score 41 | ❌ 1 detected | ❌ robot, WebDriver | ❌ risk 93 | ❌ 2 not clear | ❌ 3 failed | ❌ headless 33%, stealth 0% | ❌ bot, 2 signals | ❌ bot score 100 | 9/9 | 87 |
-| playwright-firefox_headless | ❌ score 41 | ❌ 1 detected | ❌ robot, WebDriver | ❌ risk 93 | ❌ 2 not clear | ❌ 3 failed | ❌ headless 33%, stealth 0% | ❌ bot, 2 signals | ❌ bot score 100 | 9/9 | 87 |
-| tf-playwright-stealth-firefox | ⚠️ score 50 | ❌ 1 detected | ❌ robot, WebDriver | ❌ risk 100 | ❌ 3 not clear | ❌ 4 failed | ❌ headless 33%, stealth 40% | ❌ bot, 3 signals | ❌ bot score 100 | 8/9 | 88 |
-| tf-playwright-stealth-firefox_headless | ⚠️ score 50 | ❌ 1 detected | ❌ robot, WebDriver | ❌ risk 100 | ❌ 3 not clear | ❌ 4 failed | ❌ headless 33%, stealth 40% | ❌ bot, 3 signals | ❌ bot score 100 | 8/9 | 88 |
-| patchright_headless | ⚠️ score 58 | ❌ 1 detected | ❌ robot | ❌ blocked (403) | ❌ 2 not clear | ❌ 4 failed | ❌ headless 67%, stealth 0% | ❌ bot, 2 signals | ❌ bot score 100 | 8/9 | 90 |
-| pydoll-chrome_headless | ⚠️ score 58 | ❌ 1 detected | ❌ robot | ❌ blocked (403) | ❌ 2 not clear | ❌ 4 failed | ❌ headless 67%, stealth 0% | ❌ bot, 2 signals | ❌ bot score 100 | 8/9 | 90 |
-| selenium-chrome_headless__no_proxy | ❌ score 28 | ❌ 1 detected | ❌ robot, Selenium | ❌ blocked (403) | ❌ 3 not clear | ❌ 4 failed | ❌ headless 67%, stealth 0% | ❌ bot, 5 signals | ❌ bot score 100 | 9/9 | 93 |
-| playwright-chrome_headless | ❌ score 1 | ❌ 2 detected | ❌ robot, WebDriver | ❌ blocked (403) | ❌ 6 not clear | ❌ 12 failed | ❌ headless 100%, stealth 0% | ❌ bot, 6 signals | ❌ bot score 100 | 9/9 | 100 |
-
-Note: The headed Chromium-based engines ran on a server without a GPU, so they have no WebGL - this is what Sannysoft flags ("WebGL Vendor/Renderer failed"). Headless engines get a software WebGL renderer instead.
-
-
-## Resource Usage Comparison
-| Engine | Memory Usage (MB) | CPU Usage (%) |
-|-----------------|------------------:|--------------:|
-| surfsky | 0.0 | 0.0 |
-| octo_browser_headless | 159.0 | 3.5 |
-| adspower | 163.0 | 4.5 |
-| kameleo_chroma_headless | 167.0 | 2.8 |
-| octo_browser | 173.0 | 4.8 |
-| adspower_headless | 175.0 | 3.4 |
-| dolphin_anty_headless | 181.0 | 3.7 |
-| dolphin_anty | 189.0 | 5.2 |
-| kameleo_chroma | 194.0 | 2.4 |
-| tf-playwright-stealth-chromium_headless | 589.0 | 5.2 |
-| playwright-chrome_headless | 600.0 | 1.3 |
-| playwright-firefox_headless | 933.0 | 31.0 |
-| tf-playwright-stealth-chromium | 967.0 | 12.9 |
-| pydoll-chrome_headless | 972.0 | 4.1 |
-| cloakbrowser_headless | 975.0 | 16.4 |
-| playwright-firefox | 978.0 | 23.6 |
-| invisible-playwright | 983.0 | 41.3 |
-| selenium-chrome_headless__no_proxy | 1013.0 | 4.1 |
-| zendriver-chrome_headless | 1037.0 | 17.0 |
-| camoufox | 1050.0 | 24.6 |
-| playwright-chrome | 1083.0 | 10.6 |
-| cloakbrowser | 1084.0 | 20.6 |
-| zendriver-chrome | 1097.0 | 15.3 |
-| pydoll-chrome | 1099.0 | 18.7 |
-| selenium-chrome__no_proxy | 1123.0 | 14.9 |
-| invisible-playwright_headless | 1135.0 | 44.7 |
-| seleniumbase-cdp-chrome | 1145.0 | 30.2 |
-| gologin_headless | 1164.0 | 14.8 |
-| tf-playwright-stealth-firefox_headless | 1202.0 | 29.9 |
-| clearcote | 1221.0 | 45.4 |
-| gologin | 1239.0 | 19.4 |
-| clearcote_headless | 1285.0 | 85.2 |
-| shardbrowser_headless | 1320.0 | 30.8 |
-| nodriver-chrome_headless | 1320.0 | 3.8 |
-| tf-playwright-stealth-firefox | 1414.0 | 43.7 |
-| shardbrowser | 1435.0 | 23.0 |
-| nodriver-chrome | 1504.0 | 17.9 |
-| patchright_headless | 1508.0 | 4.2 |
-| camoufox_headless | 1545.0 | 63.9 |
-| patchright | 1652.0 | 20.8 |
-
-
-### Recaptcha Scores - https://recaptcha-demo.appspot.com/recaptcha-v3-request-scores.php
-| Engine | Recaptcha Score (0-1) |
-|-----------------|--------------------:|
-| adspower | 0.90 |
-| adspower_headless | 0.90 |
-| camoufox | 0.90 |
-| camoufox_headless | 0.90 |
-| clearcote | 0.90 |
-| clearcote_headless | 0.90 |
-| cloakbrowser | 0.90 |
-| cloakbrowser_headless | 0.90 |
-| dolphin_anty | 0.90 |
-| dolphin_anty_headless | 0.90 |
-| gologin | 0.90 |
-| gologin_headless | 0.90 |
-| invisible-playwright | 0.90 |
-| invisible-playwright_headless | 0.90 |
-| kameleo_chroma | 0.90 |
-| kameleo_chroma_headless | 0.90 |
-| nodriver-chrome | 0.90 |
-| nodriver-chrome_headless | 0.90 |
-| octo_browser | 0.90 |
-| octo_browser_headless | 0.90 |
-| patchright | 0.90 |
-| patchright_headless | 0.90 |
-| playwright-firefox | 0.90 |
-| playwright-firefox_headless | 0.90 |
-| pydoll-chrome | 0.90 |
-| pydoll-chrome_headless | 0.90 |
-| selenium-chrome__no_proxy | 0.90 |
-| selenium-chrome_headless__no_proxy | 0.90 |
-| seleniumbase-cdp-chrome | 0.90 |
-| shardbrowser | 0.90 |
-| shardbrowser_headless | 0.90 |
-| surfsky | 0.90 |
-| tf-playwright-stealth-firefox | 0.90 |
-| tf-playwright-stealth-firefox_headless | 0.90 |
-| zendriver-chrome | 0.90 |
-| zendriver-chrome_headless | 0.90 |
-| playwright-chrome | nan |
-| playwright-chrome_headless | nan |
-| tf-playwright-stealth-chromium | nan |
-| tf-playwright-stealth-chromium_headless | nan |
-
-Note 1: "nan" indicates no score was obtained - the website just stopped working when tests were run
-
-Note 2: `
-This Score is taken by solving the reCAPTCHA v3 on your browser.
-The Score shows if Google considers you as HUMAN or BOT.
-1.0 is very likely a good interaction, 0.0 is very likely a bot
-With low score values (< 0.3) you'll get a slow reCAPTCHA 2, it would be hard to solve it.
-And vise versa, with score >= 0.7 it will be much easier. 
-`
-
-
-### WebRTC IP (CreepJS) - https://abrahamjuliot.github.io/creepjs
-| Engine | WebRTC IP |
-|-----------------|----------:|
-| adspower | PROXY_IP |
-| adspower_headless | PROXY_IP |
-| camoufox | PROXY_IP |
-| camoufox_headless | PROXY_IP |
-| clearcote | PROXY_IP |
-| clearcote_headless | PROXY_IP |
-| cloakbrowser | PROXY_IP |
-| cloakbrowser_headless | PROXY_IP |
-| dolphin_anty | PROXY_IP |
-| dolphin_anty_headless | PROXY_IP |
-| gologin | PROXY_IP |
-| gologin_headless | PROXY_IP |
-| invisible-playwright | Not detected |
-| invisible-playwright_headless | Not detected |
-| kameleo_chroma | PROXY_IP |
-| kameleo_chroma_headless | PROXY_IP |
-| nodriver-chrome | REAL_IP |
-| nodriver-chrome_headless | REAL_IP |
-| octo_browser | PROXY_IP |
-| octo_browser_headless | PROXY_IP |
-| patchright | REAL_IP |
-| patchright_headless | REAL_IP |
-| playwright-chrome | REAL_IP |
-| playwright-chrome_headless | REAL_IP |
-| playwright-firefox | REAL_IP |
-| playwright-firefox_headless | REAL_IP |
-| pydoll-chrome | REAL_IP |
-| pydoll-chrome_headless | REAL_IP |
-| selenium-chrome__no_proxy | REAL_IP |
-| selenium-chrome_headless__no_proxy | REAL_IP |
-| seleniumbase-cdp-chrome | Not detected |
-| shardbrowser | Not detected |
-| shardbrowser_headless | Not detected |
-| surfsky | Not detected |
-| tf-playwright-stealth-chromium | REAL_IP |
-| tf-playwright-stealth-chromium_headless | REAL_IP |
-| tf-playwright-stealth-firefox | REAL_IP |
-| tf-playwright-stealth-firefox_headless | REAL_IP |
-| zendriver-chrome | Not detected |
-| zendriver-chrome_headless | Not detected |
-
-Note: If the WebRTC IP is different from your real IP - no leakage (applicable only with proxy). "Not detected" means WebRTC is blocked.
-
-
-### IP (Ipify)
-| Engine | IP |
-|-----------------|----------:|
-| adspower | PROXY_IP |
-| adspower_headless | PROXY_IP |
-| camoufox | PROXY_IP |
-| camoufox_headless | PROXY_IP |
-| clearcote | PROXY_IP |
-| clearcote_headless | PROXY_IP |
-| cloakbrowser | PROXY_IP |
-| cloakbrowser_headless | PROXY_IP |
-| dolphin_anty | PROXY_IP |
-| dolphin_anty_headless | PROXY_IP |
-| gologin | PROXY_IP |
-| gologin_headless | PROXY_IP |
-| invisible-playwright | PROXY_IP |
-| invisible-playwright_headless | PROXY_IP |
-| kameleo_chroma | PROXY_IP |
-| kameleo_chroma_headless | PROXY_IP |
-| nodriver-chrome | PROXY_IP |
-| nodriver-chrome_headless | PROXY_IP |
-| octo_browser | PROXY_IP |
-| octo_browser_headless | PROXY_IP |
-| patchright | PROXY_IP |
-| patchright_headless | PROXY_IP |
-| playwright-chrome | PROXY_IP |
-| playwright-chrome_headless | PROXY_IP |
-| playwright-firefox | PROXY_IP |
-| playwright-firefox_headless | PROXY_IP |
-| pydoll-chrome | PROXY_IP |
-| pydoll-chrome_headless | PROXY_IP |
-| selenium-chrome__no_proxy | REAL_IP |
-| selenium-chrome_headless__no_proxy | REAL_IP |
-| seleniumbase-cdp-chrome | PROXY_IP |
-| shardbrowser | PROXY_IP |
-| shardbrowser_headless | PROXY_IP |
-| surfsky | PROXY_IP |
-| tf-playwright-stealth-chromium | PROXY_IP |
-| tf-playwright-stealth-chromium_headless | PROXY_IP |
-| tf-playwright-stealth-firefox | PROXY_IP |
-| tf-playwright-stealth-firefox_headless | PROXY_IP |
-| zendriver-chrome | PROXY_IP |
-| zendriver-chrome_headless | PROXY_IP |
-
-Note: If the IP is your proxy's IP - good, your real IP - bad (applicapable only with proxy).
-
-### Visual Dashboard
-![Bypass Dashboard](results/example/media/bypass_dashboard.png)
-
-### Recaptcha Score Visualization
-![Recaptcha Scores](results/example/media/recaptcha_scores.png)
-
-### Bot Detection Visualization
-![Bot Detection Tests](results/example/media/detection_tests.png)
 
 ## 🛠️ Installation
 
@@ -506,7 +234,8 @@ Note: If the IP is your proxy's IP - good, your real IP - bad (applicapable only
    python main.py
    ```
 
-## ⚙️ Configuration
+<details>
+<summary><b>⚙️ Configuration (.env)</b></summary>
 
 ### Environment Variables (.env)
 ```bash
@@ -547,6 +276,7 @@ CLOAKBROWSER_LICENSE_KEY=
 # Kameleo (optional — only needed if running the kameleo engines)
 KAMELEO_BASE_URL=http://localhost:5050
 ```
+</details>
 
 ## 📈 Output & Reports
 
@@ -561,6 +291,9 @@ The benchmark generates reports in the `results/` directory:
   - `screenshots` - Screenshots of all tested targets
 
 Your machine's real IP is detected at startup and saved as `REAL_IP` in the results and on screenshots (page text is masked right before each screenshot), so reports can be shared safely. Text inside cross-origin iframes can't be masked.
+
+<details>
+<summary><b>🏗️ Architecture and adding targets, tests or engines</b></summary>
 
 ## 🏗️ Architecture
 
@@ -666,6 +399,7 @@ The codebase follows a modular architecture for extensibility:
             }
    ]
     ```
+</details>
 
 ## 🔧 Platform-Specific Notes
 ### Troubleshooting
