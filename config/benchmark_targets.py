@@ -78,7 +78,7 @@ class BypassTargetsSettings(BaseModel):
                 name="ticketmaster",
                 url="https://www.ticketmaster.com/",
                 check_function="check_ticketmaster_bypass",
-                description="Ticketmaster (Imperva) bypass test"
+                description="Ticketmaster (Kasada) bypass test"
             ),
             Target(
                 name="akamai_protected",
@@ -96,7 +96,7 @@ class BypassTargetsSettings(BaseModel):
                 name="kasada_protected",
                 url="https://www.wizzair.com",
                 check_function="check_kasada_bypass",
-                description="Kasada bypass test (Wizz Air)"
+                description="Kasada bypass test (Wizz Air, AWS WAF CAPTCHA in front)"
             ),
             Target(
                 name="reddit",

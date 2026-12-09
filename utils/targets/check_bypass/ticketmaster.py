@@ -4,7 +4,7 @@ from utils.targets.check_bypass.page_state import wait_for_bypass
 
 async def check_ticketmaster_bypass(engine: BrowserEngine) -> bool:
     """
-    Check if TicketMaster captcha (Imperva) bypass is successful
+    Check if the Ticketmaster bypass is successful (Kasada)
 
     :param engine: BrowserEngine instance
     """
