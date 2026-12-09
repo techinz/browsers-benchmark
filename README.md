@@ -60,6 +60,7 @@ The benchmark is one part of the site. The rest is free tools for checking your 
 - **Akamai**
 - **PerimeterX / HUMAN Security**
 - **Kasada (Wizz Air)** - AWS WAF CAPTCHA in front
+- **Shape / F5 (Nordstrom)**
 - **Reddit** - the feed has to load more posts too; tested in 3 sessions (fresh profile and proxy session each), passes if most of them pass
 - <i>More systems coming soon</i>
 

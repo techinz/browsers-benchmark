@@ -14,6 +14,7 @@ from utils.targets.check_bypass.akamai_protected import check_akamai_bypass
 from utils.targets.check_bypass.kasada_protected import check_kasada_bypass
 from utils.targets.check_bypass.perimeterx_protected import check_perimeterx_bypass
 from utils.targets.check_bypass.reddit import check_reddit_bypass
+from utils.targets.check_bypass.shape_protected import check_shape_bypass
 from utils.targets.check_bypass.ticketmaster import check_ticketmaster_bypass
 from utils.targets.detection.apivoid import check_apivoid
 from utils.targets.detection.browserscan import check_browserscan
@@ -99,6 +100,12 @@ class BypassTargetsSettings(BaseModel):
                 description="Kasada bypass test (Wizz Air, AWS WAF CAPTCHA in front)"
             ),
             Target(
+                name="shape_protected",
+                url="https://www.nordstrom.com/",
+                check_function="check_shape_bypass",
+                description="Shape / F5 bypass test (Nordstrom)"
+            ),
+            Target(
                 name="reddit",
                 url="https://www.reddit.com/",
                 check_function="check_reddit_bypass",
@@ -119,6 +126,7 @@ class BypassTargetsSettings(BaseModel):
             "check_akamai_bypass": check_akamai_bypass,
             "check_perimeterx_bypass": check_perimeterx_bypass,
             "check_kasada_bypass": check_kasada_bypass,
+            "check_shape_bypass": check_shape_bypass,
             "check_reddit_bypass": check_reddit_bypass,
         }
     )
