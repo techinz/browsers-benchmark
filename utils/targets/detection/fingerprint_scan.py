@@ -4,10 +4,10 @@ from engines.base import BrowserEngine
 from utils.targets.detection.page import BOT, HUMAN, SUSPICIOUS, detection, wait_for
 
 RESULT_SCRIPT = """
-const badges = [...document.querySelectorAll('[data-slot="badge"]')].map(b => b.textContent.replace(/\\s+/g, ' ').trim());
-const score = badges.find(b => /^Bot score \\d+/.test(b));
-const categories = badges.filter(b => /:\\s*(LOW|MEDIUM|HIGH)/.test(b));
-return JSON.stringify(score && categories.length ? {score: score, categories: categories} : null);
+const text = document.body ? document.body.innerText : '';
+const start = text.search(/Bot score\\s*\\n\\s*\\d+\\s*\\n?\\s*\\/\\s*100/);
+const end = text.indexOf('Fingerprint parts', start);
+return JSON.stringify(start >= 0 && end > start ? text.slice(start, end) : null);
 """
 
 
@@ -22,11 +22,12 @@ async def check_fingerprint_scan(engine: BrowserEngine) -> dict:
     if not result:
         raise Exception("Fingerprint-Scan result not found")
 
-    score = int(re.search(r"Bot score (\d+)", result["score"]).group(1))
+    score = int(re.search(r"Bot score\s*(\d+)", result).group(1))
     categories = {}
-    for badge in result["categories"]:
-        name, level, points = re.match(r"(.+?):\s*(LOW|MEDIUM|HIGH)\s*(\+\d+)?", badge).groups()
-        categories[name.strip()] = f"{level} {points}" if points else level
+    for name, points, level in re.findall(r"\n([^\n+]+?)\s*\n(?:\s*(\+\d+)\s*\n)?\s*(Low|Medium|High)\b", result, re.I):
+        categories[name.strip()] = f"{level.upper()} {points}" if points else level.upper()
+    if not categories:
+        raise Exception("Fingerprint-Scan categories not found")
 
     levels = " ".join(categories.values())
     verdict = BOT if "HIGH" in levels else SUSPICIOUS if "MEDIUM" in levels else HUMAN
