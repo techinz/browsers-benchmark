@@ -15,6 +15,7 @@ from engines.playwright.clearcote_engine import ClearcoteEngine
 from engines.playwright.dolphin_anty_engine import DolphinAntyEngine
 from engines.playwright.gologin_engine import GoLoginEngine
 from engines.playwright.kameleo_engine import KameleoEngine
+from engines.playwright.multilogin_engine import MultiloginEngine
 from engines.playwright.octo_engine import OctoEngine
 from engines.playwright.shardbrowser_engine import ShardBrowserEngine
 from engines.playwright.surfsky_engine import SurfskyEngine
@@ -221,6 +222,16 @@ class EnginesSettings(BaseSettings):
             {
                 "class": OctoEngine,
                 "params": {"name": "octo_browser_headless", "headless": True, "local_api_url": settings.OCTO_LOCAL_API_URL}
+            },
+            {
+                "class": MultiloginEngine,
+                "params": {"name": "multilogin_mimic", "headless": False, "api_token": settings.MULTILOGIN_API_TOKEN,
+                           "launcher_url": settings.MULTILOGIN_LAUNCHER_URL}
+            },
+            {
+                "class": MultiloginEngine,
+                "params": {"name": "multilogin_mimic_headless", "headless": True,
+                           "api_token": settings.MULTILOGIN_API_TOKEN, "launcher_url": settings.MULTILOGIN_LAUNCHER_URL}
             },
             {
                 "class": SurfskyEngine,

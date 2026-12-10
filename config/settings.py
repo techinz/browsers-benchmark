@@ -94,6 +94,10 @@ class Settings(BaseSettings):
     # kameleo
     KAMELEO_BASE_URL: str = "http://localhost:5050"
 
+    # multilogin x
+    MULTILOGIN_API_TOKEN: str = ""  # automation token
+    MULTILOGIN_LAUNCHER_URL: str = "https://launcher.mlx.yt:45001"
+
     # constants
     MAX_RETRIES: int = 3  # maximum retries for failed tests
 
