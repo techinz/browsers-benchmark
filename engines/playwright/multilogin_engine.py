@@ -75,7 +75,12 @@ class MultiloginEngine(PlaywrightBase):
         flags = {flag: "mask" for flag in MASKED_FLAGS}
         flags.update({"geolocation_popup": "prompt", "canvas_noise": "natural", "graphics_noise": "natural",
                       "proxy_masking": "custom" if self.proxy else "disabled"})
-        parameters: dict = {"flags": flags, "fingerprint": {}, "storage": {"is_local": True}}
+        fingerprint: dict = {}
+        if not self.headless:
+            # without a GPU, headed Mimic creates no WebGL context at all; let it fall back to SwiftShader like headless
+            fingerprint["cmd_params"] = {"params": [{"flag": "use-angle", "value": "swiftshader"},
+                                                    {"flag": "enable-unsafe-swiftshader", "value": "true"}]}
+        parameters: dict = {"flags": flags, "fingerprint": fingerprint, "storage": {"is_local": True}}
         if self.proxy:
             parameters["proxy"] = {
                 "type": self.proxy["protocol"],
