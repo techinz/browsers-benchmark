@@ -102,7 +102,8 @@ class DolphinAntyEngine(PlaywrightBase):
             "cpu": {"mode": "manual", "value": 8},
             "memory": {"mode": "manual", "value": 8},
             "doNotTrack": False,
-            "args": [],
+            # without a GPU, headed Chromium creates no WebGL context at all; let it fall back to SwiftShader like headless
+            "args": [] if self.headless else ["--enable-unsafe-swiftshader"],
         }
         if self.proxy:
             profile["proxy"] = {

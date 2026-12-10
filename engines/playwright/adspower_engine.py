@@ -121,6 +121,9 @@ class AdsPowerEngine(PlaywrightBase):
         launch_params: dict = {"user_id": self._created_profile_id}
         if self.headless:
             launch_params["headless"] = 1
+        else:
+            # without a GPU, headed Chromium creates no WebGL context at all; let it fall back to SwiftShader like headless
+            launch_params["launch_args"] = json.dumps(["--enable-unsafe-swiftshader"])
 
         response = self._api_call("GET", "/api/v1/browser/start", params=launch_params)
         if response.get("code") != 0:

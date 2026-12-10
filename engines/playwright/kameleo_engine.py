@@ -124,7 +124,8 @@ class KameleoEngine(PlaywrightBase):
         self._profile_id = await asyncio.to_thread(self._create_profile)
         await asyncio.to_thread(
             self._call, "POST", f"/profiles/{self._profile_id}/start",
-            {"arguments": ["--headless"] if self.headless else []}
+            # headless Kameleo creates no WebGL context without a GPU; let it fall back to SwiftShader
+            {"arguments": ["--headless", "--enable-unsafe-swiftshader"] if self.headless else []}
         )
 
         self.playwright = await async_playwright().start()

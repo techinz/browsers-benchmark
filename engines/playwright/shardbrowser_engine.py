@@ -68,7 +68,9 @@ class ShardBrowserEngine(PlaywrightBase):
         profile.config["geolocation"] = {**(profile.config.get("geolocation") or {}), "mode": "auto"}
 
         self._session = await asyncio.to_thread(
-            sdk.launch, profile, proxy=self._proxy_url(), cdp=True, headless=self.headless
+            sdk.launch, profile, proxy=self._proxy_url(), cdp=True, headless=self.headless,
+            # without a GPU, ShardBrowser creates no WebGL context at all (headed or headless); let it fall back to SwiftShader
+            extra_args=["--enable-unsafe-swiftshader"]
         )
         if not self._session.cdp_url:
             raise RuntimeError("ShardBrowser did not expose a CDP endpoint")
