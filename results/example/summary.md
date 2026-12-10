@@ -1,6 +1,6 @@
 # Browser Benchmark Results Summary
 
-*Generated on: 2026-12-10 13:59*
+*Generated on: 2026-12-10 17:17*
 
 ## Overall Ranking
 
@@ -8,43 +8,43 @@ Overall score is the average of the bypass rate and 100 minus the detection risk
 
 | Engine | Overall score | Bypass Rate (%) | Detected by | Detection risk |
 |-----------------|--------------:|----------------:|------------:|---------------:|
-| invisible-playwright | 90.9 | 81.8 | 0/9 | 0 |
-| invisible-playwright_headless | 90.1 | 81.8 | 0/9 | 2 |
-| camoufox | 88.2 | 81.8 | 0/9 | 5 |
-| camoufox_headless | 83.6 | 72.7 | 0/9 | 6 |
-| adspower_headless | 81.2 | 81.8 | 0/9 | 19 |
-| clearcote | 80.3 | 72.7 | 0/9 | 12 |
-| cloakbrowser | 79.9 | 72.7 | 1/9 | 13 |
-| dolphin_anty | 78.0 | 72.7 | 0/9 | 17 |
-| shardbrowser_headless | 76.3 | 63.6 | 0/9 | 11 |
-| clearcote_headless | 75.8 | 63.6 | 0/9 | 12 |
-| multilogin_mimic | 75.7 | 63.6 | 0/9 | 12 |
-| cloakbrowser_headless | 75.4 | 63.6 | 1/9 | 13 |
-| surfsky | 73.9 | 63.6 | 1/9 | 16 |
-| adspower | 73.7 | 63.6 | 0/9 | 16 |
-| shardbrowser | 71.5 | 54.5 | 0/9 | 12 |
-| multilogin_mimic_headless | 70.4 | 54.5 | 0/9 | 14 |
-| kameleo_chroma_headless | 69.5 | 54.5 | 0/9 | 16 |
-| dolphin_anty_headless | 67.7 | 54.5 | 0/9 | 19 |
-| kameleo_chroma | 67.3 | 63.6 | 1/9 | 29 |
-| zendriver-chrome | 63.1 | 54.5 | 1/9 | 28 |
-| patchright | 61.9 | 54.5 | 2/9 | 31 |
-| pydoll-chrome | 61.9 | 54.5 | 2/9 | 31 |
-| nodriver-chrome | 57.4 | 45.5 | 2/9 | 31 |
-| seleniumbase-cdp-chrome | 54.0 | 36.4 | 1/9 | 28 |
-| zendriver-chrome_headless | 51.2 | 54.5 | 5/9 | 52 |
-| selenium-chrome__no_proxy | 45.9 | 63.6 | 6/9 | 72 |
-| tf-playwright-stealth-chromium | 40.4 | 36.4 | 5/9 | 56 |
-| tf-playwright-stealth-chromium_headless | 35.9 | 27.3 | 5/9 | 56 |
-| playwright-firefox_headless | 34.5 | 54.5 | 9/9 | 86 |
-| playwright-firefox | 29.9 | 45.5 | 9/9 | 86 |
-| playwright-chrome | 24.7 | 36.4 | 8/9 | 87 |
-| tf-playwright-stealth-firefox | 24.3 | 36.4 | 8/9 | 88 |
-| tf-playwright-stealth-firefox_headless | 24.3 | 36.4 | 8/9 | 88 |
-| patchright_headless | 9.6 | 9.1 | 8/9 | 90 |
+| invisible-playwright | 91.7 | 83.3 | 0/9 | 0 |
+| invisible-playwright_headless | 90.8 | 83.3 | 0/9 | 2 |
+| camoufox | 89.0 | 83.3 | 0/9 | 5 |
+| camoufox_headless | 84.7 | 75.0 | 0/9 | 6 |
+| adspower_headless | 81.9 | 83.3 | 0/9 | 19 |
+| clearcote | 81.4 | 75.0 | 0/9 | 12 |
+| cloakbrowser | 81.1 | 75.0 | 1/9 | 13 |
+| dolphin_anty | 79.2 | 75.0 | 0/9 | 17 |
+| shardbrowser_headless | 77.8 | 66.7 | 0/9 | 11 |
+| clearcote_headless | 77.3 | 66.7 | 0/9 | 12 |
+| multilogin_mimic | 77.2 | 66.7 | 0/9 | 12 |
+| cloakbrowser_headless | 76.9 | 66.7 | 1/9 | 13 |
+| surfsky | 75.4 | 66.7 | 1/9 | 16 |
+| adspower | 75.2 | 66.7 | 0/9 | 16 |
+| shardbrowser | 73.4 | 58.3 | 0/9 | 12 |
+| multilogin_mimic_headless | 72.3 | 58.3 | 0/9 | 14 |
+| kameleo_chroma_headless | 71.4 | 58.3 | 0/9 | 16 |
+| dolphin_anty_headless | 69.6 | 58.3 | 0/9 | 19 |
+| kameleo_chroma | 68.8 | 66.7 | 1/9 | 29 |
+| zendriver-chrome | 65.0 | 58.3 | 1/9 | 28 |
+| patchright | 63.8 | 58.3 | 2/9 | 31 |
+| pydoll-chrome | 63.8 | 58.3 | 2/9 | 31 |
+| nodriver-chrome | 59.7 | 50.0 | 2/9 | 31 |
+| seleniumbase-cdp-chrome | 56.7 | 41.7 | 1/9 | 28 |
+| zendriver-chrome_headless | 53.1 | 58.3 | 5/9 | 52 |
+| selenium-chrome__no_proxy | 47.4 | 66.7 | 6/9 | 72 |
+| tf-playwright-stealth-chromium | 43.1 | 41.7 | 5/9 | 56 |
+| tf-playwright-stealth-chromium_headless | 38.9 | 33.3 | 5/9 | 56 |
+| playwright-firefox_headless | 36.4 | 58.3 | 9/9 | 86 |
+| playwright-firefox | 32.2 | 50.0 | 9/9 | 86 |
+| playwright-chrome | 27.3 | 41.7 | 8/9 | 87 |
+| tf-playwright-stealth-firefox | 26.9 | 41.7 | 8/9 | 88 |
+| tf-playwright-stealth-firefox_headless | 26.9 | 41.7 | 8/9 | 88 |
+| patchright_headless | 9.2 | 8.3 | 8/9 | 90 |
 | nodriver-chrome_headless | 5.1 | 0.0 | 8/9 | 90 |
 | pydoll-chrome_headless | 5.1 | 0.0 | 8/9 | 90 |
-| playwright-chrome_headless | 4.6 | 9.1 | 9/9 | 100 |
+| playwright-chrome_headless | 4.2 | 8.3 | 9/9 | 100 |
 | selenium-chrome_headless__no_proxy | 3.4 | 0.0 | 9/9 | 93 |
 
 

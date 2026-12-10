@@ -94,6 +94,16 @@
         "cpu_percent": 1.5
       },
       {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": false,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 6229,
+        "memory_mb": 775,
+        "cpu_percent": 0.0
+      },
+      {
         "target": "shape_protected",
         "url": "https://www.nordstrom.com/",
         "bypass": false,
@@ -314,7 +324,7 @@
     ],
     "average_memory_mb": 576,
     "average_cpu_percent": 3.5181818181818176,
-    "bypass_rate": 0.09090909090909091,
+    "bypass_rate": 0.08333333333333333,
     "error": null
   },
   {
@@ -410,6 +420,16 @@
         "load_time_ms": 6705,
         "memory_mb": 951,
         "cpu_percent": 25.1
+      },
+      {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": true,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 2092,
+        "memory_mb": 1227,
+        "cpu_percent": 69.5
       },
       {
         "target": "shape_protected",
@@ -618,7 +638,7 @@
     ],
     "average_memory_mb": 1066,
     "average_cpu_percent": 14.6,
-    "bypass_rate": 0.36363636363636365,
+    "bypass_rate": 0.4166666666666667,
     "error": null
   },
   {
@@ -714,6 +734,16 @@
         "load_time_ms": 6272,
         "memory_mb": 992,
         "cpu_percent": 42.9
+      },
+      {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": true,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 3267,
+        "memory_mb": 967,
+        "cpu_percent": 58.7
       },
       {
         "target": "shape_protected",
@@ -922,7 +952,7 @@
     ],
     "average_memory_mb": 905,
     "average_cpu_percent": 23.21818181818182,
-    "bypass_rate": 0.5454545454545454,
+    "bypass_rate": 0.5833333333333334,
     "error": null
   },
   {
@@ -1018,6 +1048,16 @@
         "load_time_ms": 4069,
         "memory_mb": 916,
         "cpu_percent": 48.800000000000004
+      },
+      {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": true,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 3078,
+        "memory_mb": 1024,
+        "cpu_percent": 47.7
       },
       {
         "target": "shape_protected",
@@ -1226,7 +1266,7 @@
     ],
     "average_memory_mb": 883,
     "average_cpu_percent": 20.61818181818182,
-    "bypass_rate": 0.45454545454545453,
+    "bypass_rate": 0.5,
     "error": null
   },
   {
@@ -1322,6 +1362,16 @@
         "load_time_ms": 4201,
         "memory_mb": 1298,
         "cpu_percent": 52.7
+      },
+      {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": true,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 2785,
+        "memory_mb": 1229,
+        "cpu_percent": 29.9
       },
       {
         "target": "shape_protected",
@@ -1509,7 +1559,7 @@
     ],
     "average_memory_mb": 1157,
     "average_cpu_percent": 40.24545454545454,
-    "bypass_rate": 0.7272727272727273,
+    "bypass_rate": 0.75,
     "error": null
   },
   {
@@ -1605,6 +1655,16 @@
         "load_time_ms": 4295,
         "memory_mb": 1264,
         "cpu_percent": 46.1
+      },
+      {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": true,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 5428,
+        "memory_mb": 1222,
+        "cpu_percent": 39.9
       },
       {
         "target": "shape_protected",
@@ -1792,7 +1852,7 @@
     ],
     "average_memory_mb": 1152,
     "average_cpu_percent": 41.86363636363637,
-    "bypass_rate": 0.8181818181818182,
+    "bypass_rate": 0.8333333333333334,
     "error": null
   },
   {
@@ -1888,6 +1948,16 @@
         "load_time_ms": 4277,
         "memory_mb": 1283,
         "cpu_percent": 53.300000000000004
+      },
+      {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": true,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 3143,
+        "memory_mb": 1228,
+        "cpu_percent": 79.1
       },
       {
         "target": "shape_protected",
@@ -2075,7 +2145,7 @@
     ],
     "average_memory_mb": 1305,
     "average_cpu_percent": 65.7,
-    "bypass_rate": 0.8181818181818182,
+    "bypass_rate": 0.8333333333333334,
     "error": null
   },
   {
@@ -2171,6 +2241,16 @@
         "load_time_ms": 5212,
         "memory_mb": 1221,
         "cpu_percent": 54.2
+      },
+      {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": true,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 3858,
+        "memory_mb": 1229,
+        "cpu_percent": 143.3
       },
       {
         "target": "shape_protected",
@@ -2358,7 +2438,7 @@
     ],
     "average_memory_mb": 1251,
     "average_cpu_percent": 49.48181818181819,
-    "bypass_rate": 0.8181818181818182,
+    "bypass_rate": 0.8333333333333334,
     "error": null
   },
   {
@@ -2454,6 +2534,16 @@
         "load_time_ms": 4812,
         "memory_mb": 1310,
         "cpu_percent": 127.3
+      },
+      {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": true,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 2009,
+        "memory_mb": 1312,
+        "cpu_percent": 150.39999999999998
       },
       {
         "target": "shape_protected",
@@ -2643,7 +2733,7 @@
     ],
     "average_memory_mb": 1270,
     "average_cpu_percent": 76.2,
-    "bypass_rate": 0.6363636363636364,
+    "bypass_rate": 0.6666666666666666,
     "error": null
   },
   {
@@ -2739,6 +2829,16 @@
         "load_time_ms": 4913,
         "memory_mb": 1273,
         "cpu_percent": 107.0
+      },
+      {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": true,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 2205,
+        "memory_mb": 1374,
+        "cpu_percent": 129.39999999999998
       },
       {
         "target": "shape_protected",
@@ -2928,7 +3028,7 @@
     ],
     "average_memory_mb": 1239,
     "average_cpu_percent": 62.690909090909095,
-    "bypass_rate": 0.7272727272727273,
+    "bypass_rate": 0.75,
     "error": null
   },
   {
@@ -3024,6 +3124,16 @@
         "load_time_ms": 2986,
         "memory_mb": 567,
         "cpu_percent": 0.9999999999999999
+      },
+      {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": true,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 11449,
+        "memory_mb": 800,
+        "cpu_percent": 0.0
       },
       {
         "target": "shape_protected",
@@ -3219,7 +3329,7 @@
     ],
     "average_memory_mb": 585,
     "average_cpu_percent": 5.881818181818182,
-    "bypass_rate": 0.2727272727272727,
+    "bypass_rate": 0.3333333333333333,
     "error": null
   },
   {
@@ -3315,6 +3425,16 @@
         "load_time_ms": 3748,
         "memory_mb": 1340,
         "cpu_percent": 7.1
+      },
+      {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": true,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 10094,
+        "memory_mb": 1237,
+        "cpu_percent": 115.9
       },
       {
         "target": "shape_protected",
@@ -3511,7 +3631,7 @@
     ],
     "average_memory_mb": 1336,
     "average_cpu_percent": 14.863636363636363,
-    "bypass_rate": 0.36363636363636365,
+    "bypass_rate": 0.4166666666666667,
     "error": null
   },
   {
@@ -3607,6 +3727,16 @@
         "load_time_ms": 5135,
         "memory_mb": 1628,
         "cpu_percent": 29.5
+      },
+      {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": true,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 6066,
+        "memory_mb": 1070,
+        "cpu_percent": 10.0
       },
       {
         "target": "shape_protected",
@@ -3814,7 +3944,7 @@
     ],
     "average_memory_mb": 1387,
     "average_cpu_percent": 45.40909090909091,
-    "bypass_rate": 0.36363636363636365,
+    "bypass_rate": 0.4166666666666667,
     "error": null
   },
   {
@@ -3910,6 +4040,16 @@
         "load_time_ms": 6388,
         "memory_mb": 1633,
         "cpu_percent": 33.099999999999994
+      },
+      {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": true,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 5483,
+        "memory_mb": 1147,
+        "cpu_percent": 0.0
       },
       {
         "target": "shape_protected",
@@ -4117,7 +4257,7 @@
     ],
     "average_memory_mb": 1433,
     "average_cpu_percent": 52.57272727272727,
-    "bypass_rate": 0.36363636363636365,
+    "bypass_rate": 0.4166666666666667,
     "error": null
   },
   {
@@ -4213,6 +4353,16 @@
         "load_time_ms": 2799,
         "memory_mb": 1517,
         "cpu_percent": 2.0
+      },
+      {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": false,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 5383,
+        "memory_mb": 1726,
+        "cpu_percent": 0.0
       },
       {
         "target": "shape_protected",
@@ -4408,7 +4558,7 @@
     ],
     "average_memory_mb": 1518,
     "average_cpu_percent": 8.727272727272727,
-    "bypass_rate": 0.09090909090909091,
+    "bypass_rate": 0.08333333333333333,
     "error": null
   },
   {
@@ -4504,6 +4654,16 @@
         "load_time_ms": 3572,
         "memory_mb": 1793,
         "cpu_percent": 24.700000000000003
+      },
+      {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": true,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 1993,
+        "memory_mb": 1746,
+        "cpu_percent": 20.0
       },
       {
         "target": "shape_protected",
@@ -4696,7 +4856,7 @@
     ],
     "average_memory_mb": 1724,
     "average_cpu_percent": 18.636363636363637,
-    "bypass_rate": 0.5454545454545454,
+    "bypass_rate": 0.5833333333333334,
     "error": null
   },
   {
@@ -4792,6 +4952,16 @@
         "load_time_ms": 632,
         "memory_mb": 1013,
         "cpu_percent": 1.2
+      },
+      {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": false,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 1267,
+        "memory_mb": 969,
+        "cpu_percent": 10.0
       },
       {
         "target": "shape_protected",
@@ -5091,6 +5261,16 @@
         "cpu_percent": 21.7
       },
       {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": true,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 287,
+        "memory_mb": 1122,
+        "cpu_percent": 0.0
+      },
+      {
         "target": "shape_protected",
         "url": "https://www.nordstrom.com/",
         "bypass": false,
@@ -5290,7 +5470,7 @@
     ],
     "average_memory_mb": 1148,
     "average_cpu_percent": 16.59090909090909,
-    "bypass_rate": 0.6363636363636364,
+    "bypass_rate": 0.6666666666666666,
     "error": null
   },
   {
@@ -5386,6 +5566,16 @@
         "load_time_ms": 981,
         "memory_mb": 1304,
         "cpu_percent": 2.4
+      },
+      {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": false,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 1145,
+        "memory_mb": 1680,
+        "cpu_percent": 0.0
       },
       {
         "target": "shape_protected",
@@ -5679,6 +5869,16 @@
         "cpu_percent": 43.599999999999994
       },
       {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": true,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 1224,
+        "memory_mb": 1716,
+        "cpu_percent": 10.0
+      },
+      {
         "target": "shape_protected",
         "url": "https://www.nordstrom.com/",
         "bypass": false,
@@ -5869,7 +6069,7 @@
     ],
     "average_memory_mb": 1469,
     "average_cpu_percent": 17.763636363636365,
-    "bypass_rate": 0.45454545454545453,
+    "bypass_rate": 0.5,
     "error": null
   },
   {
@@ -5965,6 +6165,16 @@
         "load_time_ms": 1262,
         "memory_mb": 1130,
         "cpu_percent": 39.4
+      },
+      {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": true,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 1595,
+        "memory_mb": 1426,
+        "cpu_percent": 39.8
       },
       {
         "target": "shape_protected",
@@ -6160,7 +6370,7 @@
     ],
     "average_memory_mb": 1147,
     "average_cpu_percent": 15.97272727272727,
-    "bypass_rate": 0.5454545454545454,
+    "bypass_rate": 0.5833333333333334,
     "error": null
   },
   {
@@ -6256,6 +6466,16 @@
         "load_time_ms": 1354,
         "memory_mb": 1203,
         "cpu_percent": 49.8
+      },
+      {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": true,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 1625,
+        "memory_mb": 1185,
+        "cpu_percent": 20.0
       },
       {
         "target": "shape_protected",
@@ -6448,7 +6668,7 @@
     ],
     "average_memory_mb": 1210,
     "average_cpu_percent": 24.03636363636364,
-    "bypass_rate": 0.5454545454545454,
+    "bypass_rate": 0.5833333333333334,
     "error": null
   },
   {
@@ -6544,6 +6764,16 @@
         "load_time_ms": 2663,
         "memory_mb": 1022,
         "cpu_percent": 1.4
+      },
+      {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": false,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 2623,
+        "memory_mb": 955,
+        "cpu_percent": 9.7
       },
       {
         "target": "shape_protected",
@@ -6837,6 +7067,16 @@
         "cpu_percent": 18.1
       },
       {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": true,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 2345,
+        "memory_mb": 1154,
+        "cpu_percent": 20.0
+      },
+      {
         "target": "shape_protected",
         "url": "https://www.nordstrom.com/",
         "bypass": false,
@@ -7027,7 +7267,7 @@
     ],
     "average_memory_mb": 1196,
     "average_cpu_percent": 17.59090909090909,
-    "bypass_rate": 0.5454545454545454,
+    "bypass_rate": 0.5833333333333334,
     "error": null
   },
   {
@@ -7123,6 +7363,16 @@
         "load_time_ms": 7114,
         "memory_mb": 1061,
         "cpu_percent": 26.300000000000004
+      },
+      {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": true,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 2119,
+        "memory_mb": 1109,
+        "cpu_percent": 59.8
       },
       {
         "target": "shape_protected",
@@ -7312,7 +7562,7 @@
     ],
     "average_memory_mb": 1032,
     "average_cpu_percent": 25.472727272727276,
-    "bypass_rate": 0.6363636363636364,
+    "bypass_rate": 0.6666666666666666,
     "error": null
   },
   {
@@ -7408,6 +7658,16 @@
         "load_time_ms": 4038,
         "memory_mb": 1249,
         "cpu_percent": 26.8
+      },
+      {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": true,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 2093,
+        "memory_mb": 1157,
+        "cpu_percent": 89.6
       },
       {
         "target": "shape_protected",
@@ -7597,7 +7857,7 @@
     ],
     "average_memory_mb": 1187,
     "average_cpu_percent": 30.10909090909091,
-    "bypass_rate": 0.7272727272727273,
+    "bypass_rate": 0.75,
     "error": null
   },
   {
@@ -7693,6 +7953,16 @@
         "load_time_ms": 7183,
         "memory_mb": 185,
         "cpu_percent": 9.5
+      },
+      {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": true,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 13522,
+        "memory_mb": 149,
+        "cpu_percent": 0.0
       },
       {
         "target": "shape_protected",
@@ -7882,7 +8152,7 @@
     ],
     "average_memory_mb": 180,
     "average_cpu_percent": 4.409090909090909,
-    "bypass_rate": 0.6363636363636364,
+    "bypass_rate": 0.6666666666666666,
     "error": null
   },
   {
@@ -7978,6 +8248,16 @@
         "load_time_ms": 12843,
         "memory_mb": 170,
         "cpu_percent": 8.9
+      },
+      {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": true,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 2740,
+        "memory_mb": 146,
+        "cpu_percent": 0.0
       },
       {
         "target": "shape_protected",
@@ -8167,7 +8447,7 @@
     ],
     "average_memory_mb": 166,
     "average_cpu_percent": 4.363636363636363,
-    "bypass_rate": 0.8181818181818182,
+    "bypass_rate": 0.8333333333333334,
     "error": null
   },
   {
@@ -8263,6 +8543,16 @@
         "load_time_ms": 26087,
         "memory_mb": 382,
         "cpu_percent": 21.5
+      },
+      {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": true,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 2205,
+        "memory_mb": 1036,
+        "cpu_percent": 109.6
       },
       {
         "target": "shape_protected",
@@ -8452,7 +8742,7 @@
     ],
     "average_memory_mb": 627,
     "average_cpu_percent": 16.981818181818184,
-    "bypass_rate": 0.6363636363636364,
+    "bypass_rate": 0.6666666666666666,
     "error": null
   },
   {
@@ -8548,6 +8838,16 @@
         "load_time_ms": 7005,
         "memory_mb": 1312,
         "cpu_percent": 40.10000000000001
+      },
+      {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": true,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 1973,
+        "memory_mb": 1626,
+        "cpu_percent": 27.6
       },
       {
         "target": "shape_protected",
@@ -8737,7 +9037,7 @@
     ],
     "average_memory_mb": 1485,
     "average_cpu_percent": 24.672727272727276,
-    "bypass_rate": 0.5454545454545454,
+    "bypass_rate": 0.5833333333333334,
     "error": null
   },
   {
@@ -8833,6 +9133,16 @@
         "load_time_ms": 1367,
         "memory_mb": 1268,
         "cpu_percent": 52.900000000000006
+      },
+      {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": true,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 1165,
+        "memory_mb": 1282,
+        "cpu_percent": 30.0
       },
       {
         "target": "shape_protected",
@@ -9025,7 +9335,7 @@
     ],
     "average_memory_mb": 1242,
     "average_cpu_percent": 20.754545454545454,
-    "bypass_rate": 0.36363636363636365,
+    "bypass_rate": 0.4166666666666667,
     "error": null
   },
   {
@@ -9121,6 +9431,16 @@
         "load_time_ms": 34978,
         "memory_mb": 165,
         "cpu_percent": 5.5
+      },
+      {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": true,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 3120,
+        "memory_mb": 145,
+        "cpu_percent": 9.9
       },
       {
         "target": "shape_protected",
@@ -9310,7 +9630,7 @@
     ],
     "average_memory_mb": 163,
     "average_cpu_percent": 4.690909090909091,
-    "bypass_rate": 0.7272727272727273,
+    "bypass_rate": 0.75,
     "error": null
   },
   {
@@ -9406,6 +9726,16 @@
         "load_time_ms": 7647,
         "memory_mb": 180,
         "cpu_percent": 8.2
+      },
+      {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": true,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 3305,
+        "memory_mb": 145,
+        "cpu_percent": 10.0
       },
       {
         "target": "shape_protected",
@@ -9595,7 +9925,7 @@
     ],
     "average_memory_mb": 169,
     "average_cpu_percent": 4.627272727272727,
-    "bypass_rate": 0.5454545454545454,
+    "bypass_rate": 0.5833333333333334,
     "error": null
   },
   {
@@ -9691,6 +10021,16 @@
         "load_time_ms": 5530,
         "memory_mb": 174,
         "cpu_percent": 4.5
+      },
+      {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": true,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 2558,
+        "memory_mb": 146,
+        "cpu_percent": 0.0
       },
       {
         "target": "shape_protected",
@@ -9882,7 +10222,7 @@
     ],
     "average_memory_mb": 166,
     "average_cpu_percent": 2.9545454545454546,
-    "bypass_rate": 0.6363636363636364,
+    "bypass_rate": 0.6666666666666666,
     "error": null
   },
   {
@@ -9978,6 +10318,16 @@
         "load_time_ms": 16237,
         "memory_mb": 135,
         "cpu_percent": 3.6
+      },
+      {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": true,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 2224,
+        "memory_mb": 146,
+        "cpu_percent": 0.0
       },
       {
         "target": "shape_protected",
@@ -10167,7 +10517,7 @@
     ],
     "average_memory_mb": 144,
     "average_cpu_percent": 1.9090909090909092,
-    "bypass_rate": 0.5454545454545454,
+    "bypass_rate": 0.5833333333333334,
     "error": null
   },
   {
@@ -10261,6 +10611,16 @@
         "attempts": [],
         "error": null,
         "load_time_ms": 3290,
+        "memory_mb": 0,
+        "cpu_percent": 0.0
+      },
+      {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": true,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 2335,
         "memory_mb": 0,
         "cpu_percent": 0.0
       },
@@ -10452,7 +10812,7 @@
     ],
     "average_memory_mb": 0,
     "average_cpu_percent": 0.0,
-    "bypass_rate": 0.6363636363636364,
+    "bypass_rate": 0.6666666666666666,
     "error": null
   },
   {
@@ -10548,6 +10908,16 @@
         "load_time_ms": 7862,
         "memory_mb": 184,
         "cpu_percent": 9.7
+      },
+      {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": true,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 2015,
+        "memory_mb": 147,
+        "cpu_percent": 0.0
       },
       {
         "target": "shape_protected",
@@ -10737,7 +11107,7 @@
     ],
     "average_memory_mb": 171,
     "average_cpu_percent": 4.636363636363637,
-    "bypass_rate": 0.5454545454545454,
+    "bypass_rate": 0.5833333333333334,
     "error": null
   },
   {
@@ -10833,6 +11203,16 @@
         "load_time_ms": 7366,
         "memory_mb": 185,
         "cpu_percent": 6.5
+      },
+      {
+        "target": "imperva_protected",
+        "url": "https://www.iaai.com/",
+        "bypass": true,
+        "attempts": [],
+        "error": null,
+        "load_time_ms": 10897,
+        "memory_mb": 153,
+        "cpu_percent": 0.0
       },
       {
         "target": "shape_protected",
@@ -11022,7 +11402,7 @@
     ],
     "average_memory_mb": 174,
     "average_cpu_percent": 4.7272727272727275,
-    "bypass_rate": 0.6363636363636364,
+    "bypass_rate": 0.6666666666666666,
     "error": null
   }
 ]

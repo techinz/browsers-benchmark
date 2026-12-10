@@ -21,16 +21,16 @@ Top 10 from the December 9, 2026 run:
 
 | # | Setup | Score | Bypass rate | Caught by bot tests |
 |--:|-------|------:|------------:|--------------------:|
-| 1 | invisible-playwright | 90.9 | 82% | 0 of 9 |
-| 2 | invisible-playwright, headless | 90.1 | 82% | 0 of 9 |
-| 3 | Camoufox | 88.2 | 82% | 0 of 9 |
-| 4 | Camoufox, headless | 83.6 | 73% | 0 of 9 |
-| 5 | AdsPower, headless | 81.2 | 82% | 0 of 9 |
-| 6 | Clearcote | 80.3 | 73% | 0 of 9 |
-| 7 | CloakBrowser | 79.9 | 73% | 1 of 9 |
-| 8 | Dolphin Anty | 78.0 | 73% | 0 of 9 |
-| 9 | ShardBrowser, headless | 76.3 | 64% | 0 of 9 |
-| 10 | Clearcote, headless | 75.8 | 64% | 0 of 9 |
+| 1 | invisible-playwright | 91.7 | 83% | 0 of 9 |
+| 2 | invisible-playwright, headless | 90.8 | 83% | 0 of 9 |
+| 3 | Camoufox | 89.0 | 83% | 0 of 9 |
+| 4 | Camoufox, headless | 84.7 | 75% | 0 of 9 |
+| 5 | AdsPower, headless | 81.9 | 83% | 0 of 9 |
+| 6 | Clearcote | 81.4 | 75% | 0 of 9 |
+| 7 | CloakBrowser | 81.1 | 75% | 1 of 9 |
+| 8 | Dolphin Anty | 79.2 | 75% | 0 of 9 |
+| 9 | ShardBrowser, headless | 77.8 | 67% | 0 of 9 |
+| 10 | Clearcote, headless | 77.3 | 67% | 0 of 9 |
 
 The score is the average of the bypass rate and 100 minus the detection risk. All runs happen on a Linux server without a GPU, where Chromium-based browsers often get no WebGL at all: antidetect browsers are launched with a software WebGL fallback (they show it as a real GPU), library engines run as they are. This run used one static ISP proxy for every engine; GoLogin and Octo Browser are not in it.
 
