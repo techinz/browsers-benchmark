@@ -37,8 +37,11 @@ def _resolve_diting_binary(explicit: Optional[str]) -> str:
         if path and os.path.isfile(path) and os.access(path, os.X_OK):
             return path
     raise FileNotFoundError(
-        "Diting binary not found. Install it from https://github.com/yinnho/diting/releases "
-        "and place it in PATH or set DITING_BINARY."
+        "Diting binary not found. Build it from the public source at "
+        "https://github.com/yinnho/diting "
+        "(git clone https://github.com/yinnho/diting.git && cd diting && "
+        "cargo build --release --features stealth,screenshot), then place "
+        "target/release/diting in PATH or set DITING_BINARY."
     )
 
 
